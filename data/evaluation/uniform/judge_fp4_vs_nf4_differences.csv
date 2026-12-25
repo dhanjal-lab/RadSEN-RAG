@@ -1,0 +1,13 @@
+condition,metric,count,fp4_mean,nf4_mean,mean_signed_diff_fp4_minus_nf4,mean_abs_diff_fp4_minus_nf4,pct_fp4_gt_nf4,pct_fp4_eq_nf4,pct_fp4_lt_nf4
+closed_book,Correctness,2205,5.866,6.2243,-0.3583,0.6966,11.79,57.37,30.84
+closed_book,Completeness,2205,4.8297,5.3558,-0.5261,0.8848,12.93,46.12,40.95
+closed_book,Alignment,2205,6.1029,6.4095,-0.3066,0.7229,18.37,46.89,34.74
+closed_book,Hallucination,2205,6.3181,6.317,0.0011,0.759,36.05,46.89,17.05
+few_shot,Correctness,2205,5.5043,6.1129,-0.6086,0.8422,9.3,52.88,37.82
+few_shot,Completeness,2205,4.5771,5.4159,-0.8388,1.0048,6.35,42.99,50.66
+few_shot,Alignment,2205,5.749,6.4041,-0.6551,0.9132,15.06,40.77,44.17
+few_shot,Hallucination,2205,5.7379,6.0891,-0.3512,0.8633,27.71,46.26,26.03
+zero_shot,Correctness,2205,5.6687,6.2926,-0.6239,0.8647,9.43,50.88,39.68
+zero_shot,Completeness,2205,4.78,5.642,-0.8619,1.0655,7.3,42.09,50.61
+zero_shot,Alignment,2205,5.9732,6.5844,-0.6111,0.9454,16.51,39.05,44.44
+zero_shot,Hallucination,2205,5.9707,6.263,-0.2923,0.8705,28.07,44.76,27.17

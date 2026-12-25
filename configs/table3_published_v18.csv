@@ -1,0 +1,6 @@
+row,description_in_manuscript_v18,R@10,R@100
+1,500-character chunks baseline,0.312,0.551
+2,2000-character hybrid alpha=0.6,0.435,0.680
+3,third configuration as printed in Table 3,0.429,0.680
+4,2000-character single-query alpha=0.2,0.476,0.741
+5,2000-character multi-query hybrid,0.442,0.782

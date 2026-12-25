@@ -1,0 +1,12 @@
+# SOURCE: analysis/07_scripts/05_evaluate/14_ragas_metrics_local.py (Lines 73-81)
+# METRIC: Relevance (0.0 to 1.0 scale)
+
+Task: Answer Relevance Evaluation
+Evaluate how relevant the Answer is to the Question.
+The score should be high if the answer directly addresses the core of the question, and low if it provides irrelevant or redundant information.
+
+Question: {question}
+Answer: {answer}
+
+Return ONLY the final score as a decimal between 0 and 1.
+Score: 

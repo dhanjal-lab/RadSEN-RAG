@@ -1,0 +1,14 @@
+# SOURCE: analysis/07_scripts/05_evaluate/14_ragas_metrics_local.py (Lines 61-71)
+# METRIC: Faithfulness (0.0 to 1.0 scale)
+
+Task: Faithfulness Evaluation
+Analyze the given Answer and the Context.
+1. Break down the Answer into individual factual claims.
+2. For each claim, check if it can be directly inferred from the Context.
+3. Calculate the score as (Number of supported claims) / (Total number of claims).
+
+Context: {context}
+Answer: {answer}
+
+Return ONLY the final score as a decimal between 0 and 1.
+Score: 

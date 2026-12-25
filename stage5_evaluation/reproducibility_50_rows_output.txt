@@ -1,0 +1,38 @@
+================================================================================
+ROUND 23: REPRODUCIBILITY CHECK ON 50 UNTOUCHED ROWS
+================================================================================
+Loading chunk index from <RISKRAG_ROOT>/analysis/01_data/processed/chunks/all_chunks.parquet...
+Loaded 94047 chunks.
+Total untouched candidate population: 2940 rows (expected 2,940).
+Sampled 50 rows with seed 2026.
+
+Loading Judge Model Qwen/Qwen2.5-7B-Instruct on CUDA/CPU...
+
+Loading checkpoint shards:   0%|          | 0/4 [00:00<?, ?it/s]
+Loading checkpoint shards:  25%|██▌       | 1/4 [00:01<00:04,  1.55s/it]
+Loading checkpoint shards:  50%|█████     | 2/4 [00:03<00:03,  1.51s/it]
+Loading checkpoint shards:  75%|███████▌  | 3/4 [00:04<00:01,  1.49s/it]
+Loading checkpoint shards: 100%|██████████| 4/4 [00:05<00:00,  1.45s/it]
+Loading checkpoint shards: 100%|██████████| 4/4 [00:05<00:00,  1.47s/it]
+Judge Model loaded successfully.
+
+Evaluating 50 sampled rows:
+  Processed 10/50 rows... (Faith exact: 9/10, Rel exact: 10/10)
+  Processed 20/50 rows... (Faith exact: 17/20, Rel exact: 16/20)
+  Processed 30/50 rows... (Faith exact: 20/30, Rel exact: 21/30)
+  Processed 40/50 rows... (Faith exact: 27/40, Rel exact: 31/40)
+  Processed 50/50 rows... (Faith exact: 34/50, Rel exact: 41/50)
+
+Saved detailed sample results -> <RISKRAG_ROOT>/documentation/pull/round23/tables/reproducibility_50_rows.csv
+
+================================================================================
+REPRODUCIBILITY CHECK SUMMARY (50 UNTOUCHED ROWS)
+================================================================================
+Faithfulness Exact Match Share: 34/50 (68.0%) | MAD: 0.065733
+Relevance Exact Match Share:    41/50 (82.0%) | MAD: 0.035000
+Threshold Requirement: >= 90.0% exact match
+Faithfulness Status:   FAIL
+Relevance Status:      FAIL
+================================================================================
+
+>>> CRITICAL: AGREEMENT BELOW 90% - STOPPING AS DIRECTED <<<

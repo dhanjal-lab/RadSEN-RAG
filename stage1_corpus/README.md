@@ -1,0 +1,2 @@
+
+> **Note (round 33).** `06_chunk_text.py` in this folder is not equivalent to the production chunker (same chunk count for 126 of 250 test documents, identical text for 46%). The chunk table used for the paper was made with `../provenance_scripts/historical/01_xml_to_text_production.py` and `02_chunk_text_production.py` (LangChain `RecursiveCharacterTextSplitter`, size 2,000, overlap 200); with these the shipped chunk table is reproduced exactly on all 250 test documents (`../data/retrieval/chunker_equivalence_250docs.csv`).

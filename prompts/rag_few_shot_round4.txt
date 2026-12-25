@@ -1,0 +1,37 @@
+# SOURCE: analysis/07_scripts/04_generate/19_refill_llama_fewshot.py (Lines 73-83)
+#     AND analysis/07_scripts/04_generate/run_generation_rerun_round4.py (Lines 498-530)
+# CONDITION: Few-Shot RAG (Round 4 / Refill Sets)
+# PUBLISHED SETS COVERED:
+#   1. llama3.1_8b (19_refill_llama_fewshot.py)
+#   2. microsoft_BioGPT-Large-PubMedQA (run_generation_rerun_round4.py)
+
+================================================================================
+1. LLAMA-3.1-8B (Senior Scientific Researcher 1-Shot Variant, Lines 73-83)
+================================================================================
+<|im_start|>system
+You are a senior scientific researcher. Use the context provided to answer the question with citations.
+### Examples:
+Question: Are circulating hematopoietic stem and progenitor cell frequencies altered in aged humans?
+Answer: Aging in humans is associated with a decline in circulating HSPCs... Source: Source 1.
+
+Context:
+{context_passages}
+
+Question: {question}<|im_start|>assistant
+
+================================================================================
+2. BIOGPT-PUBMEDQA (Causal Raw Continuation 2-Shot, Lines 498-530)
+================================================================================
+Context information:
+{context_passages}
+
+Example 1:
+Question: Are circulating hematopoietic stem and progenitor cell frequencies altered in aged humans?
+Answer: Aging in humans is associated with a decline in cHSPC counts. Studies show total count drops with age. Source: Source 1.
+
+Example 2:
+Question: Are peripheral blood dendritic cell frequencies altered with age in humans?
+Answer: DC frequencies vary with age. Several studies report changes from early childhood to adulthood. Source: Source 2.
+
+Question: {question}
+Answer:

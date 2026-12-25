@@ -1,0 +1,7 @@
+parameter,running_service_value,hardcoded_main_py_value,matches_paper_evaluated_pipeline,notes
+generation_model,Qwen/Qwen2.5-7B-Instruct,Qwen/Qwen2.5-7B-Instruct (env GENERATION_MODEL default),YES (Qwen2.5-7B-Instruct is top-ranked model),Loaded with BitsAndBytesConfig(load_in_4bit=True) if CUDA available
+fusion_alpha,0.2 (0.2 dense + 0.8 lexical),0.2 * n_d + 0.8 * n_b,YES (matches Table 3 optimal alpha=0.2),"Dense embedding from BAAI/bge-base-en-v1.5, lexical from BM25"
+retrieval_top_k,10,"top_k=10 (cand_k=max(top_k*2, 20)=20)",YES (matches standard k=10 evaluation),Candidate pool 20 per retriever (union of up to 40 chunks)
+max_new_tokens,1000,max_new_tokens=1000,NO (Evaluated generation used max_new_tokens=512),Portal extends generation budget to 1000 tokens for 3-part structured synthesis
+temperature_and_sampling,"temperature=0.1, do_sample=True","temperature=0.1, do_sample=True",NO (Evaluated generation used greedy/do_sample=False),Portal introduces slight sampling (T=0.1) for smoother conversational streaming
+prompt_template,"3-stage structured (Executive Summary, Detailed Analysis, Conclusion)",System prompt with STRICT CITATION RULE [Source X],NO (Differs from prompts/rag_zero_shot.txt),Engineered for web portal clinical interaction rather than benchmark scoring

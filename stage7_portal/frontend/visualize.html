@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dataset Analytics - RISK-RAG</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Libre+Baskerville:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="static/css/style.css">
+    <script src="https://cdn.plot.ly/plotly-2.25.2.min.js" integrity="sha384-kIW8v2UtFMvKjRSuXvClzSkXUW9Yw38cOFK6iSkOgBbm425jZL8Fp2X15blqjcTI" crossorigin="anonymous"></script>
+    <style>
+        .distributions-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(350px, 1fr)); gap: 1.5rem; margin-bottom: 3rem; }
+        .dist-card { background: white; padding: 1.5rem; border-radius: 12px; border: 1px solid var(--border); box-shadow: var(--shadow-sm); }
+        .score-pill { padding: 4px 8px; border-radius: 6px; font-weight: 700; font-size: 0.75rem; color: white; display: inline-block; }
+        .high-score { background: #10b981; }
+        .mid-score { background: #f59e0b; }
+        .low-score { background: #ef4444; }
+        .data-table-wrapper { background: white; border-radius: 12px; border: 1px solid var(--border); overflow: auto; max-height: 800px; }
+        table.inspector-table { width: 100%; border-collapse: collapse; font-size: 0.85rem; min-width: 1500px; }
+        .inspector-table th { background: #f8fafc; color: var(--primary); padding: 1rem; text-align: left; border-bottom: 2px solid var(--border); position: sticky; top: 0; z-index: 5; white-space: nowrap; }
+        .inspector-table td { padding: 1rem; border-bottom: 1px solid #f1f5f9; vertical-align: top; line-height: 1.4; border-right: 1px solid #f1f5f9; }
+    </style>
+    <link rel="icon" type="image/x-icon" href="static/img/favicon.ico">
+    <script src="https://cdn.jsdelivr.net/npm/dompurify@3.3.2/dist/purify.min.js" integrity="sha384-8hAfZQ5Oqos5HLTHfR0sLvvwpcVI4fGhV+0Dj/HCcpkKaacivQs82XHmvLOnAhXn" crossorigin="anonymous"></script>
+</head>
+<body>
+
+    <header>
+        <div class="brand-area">
+            <img src="static/img/IIITD_logo.png" alt="IIITD" class="brand-logo">
+            <div class="brand-text-wrapper">
+                <a href="index.html" class="brand-name">RISK-RAG</a>
+                <div class="brand-tagline">Knowledge Engine</div>
+            </div>
+        </div>
+        <nav>
+            <ul>
+                <li><a href="index.html">Home</a></li>
+                <li><a href="explorer.html">Assistant</a></li>
+                <li><a href="workflow.html">Workflow</a></li>
+                <li><a href="papers.html">Paper List</a></li>
+                <li><a href="retrieval.html">Retrieval</a></li>
+                <li><a href="models.html">Models</a></li>
+                <li><a href="benchmarks.html">Benchmarks</a></li>
+                <li><a href="datasets.html">Datasets</a></li>
+                <li><a href="contributors.html">Team</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main id="main-viewport">
+        <div class="container">
+            <div style="display: flex; justify-content: space-between; align-items: flex-end; margin-bottom: 2rem;">
+                <div>
+                    <h1 id="file-title" style="font-size: 2rem; margin-bottom: 0.5rem;">Dataset Performance</h1>
+                    <p id="file-meta" style="color: var(--text-muted);">Score distributions and per-question records.</p>
+                </div>
+                <button class="btn primary-btn" onclick="window.location.href='datasets.html'">Back to Collection</button>
+            </div>
+
+            <!-- SCORE DISTRIBUTIONS -->
+            <h2 style="margin-bottom: 1.5rem; font-size: 1.2rem; text-transform: uppercase; letter-spacing: 1px; color: var(--text-muted);">Score Distributions</h2>
+            <div id="distributions-root" class="distributions-grid">
+                <!-- Plots dynamically injected -->
+            </div>
+
+            <!-- FULL DATA TABLE -->
+            <h2 style="margin-bottom: 1.5rem; font-size: 1.2rem; text-transform: uppercase; letter-spacing: 1px; color: var(--text-muted);">Record Details (All Columns)</h2>
+            <div class="data-table-wrapper">
+                <div id="table-root"></div>
+            </div>
+        </div>
+        <footer>
+            <p class="footer-bold">Indraprastha Institute of Information Technology Delhi (IIITD) & Radiation Effects Research Foundation (RERF)</p>
+            <p>Evidence-Grounded Knowledge Engine | Developed by Prateek Paul (IIITD)</p>
+        </footer>
+    </main>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/PapaParse/5.4.1/papaparse.min.js" integrity="sha384-D/t0ZMqQW31H3az8ktEiNb39wyKnS82iFY52QPACM+IjKW3jDUhyIgh2PApRqJZs" crossorigin="anonymous"></script>
+    <script>
+        const API_BASE = `http://${window.location.hostname || 'localhost'}:8000`;
+        const EVAL_COLS = ['Correctness', 'Completeness', 'Alignment', 'Hallucination', 'Faithfulness', 'Relevance', 'BERTScore', 'ROUGE-L', 'BLEU', 'METEOR'];
+
+        function getScoreClass(val, colName) {
+            const n = parseFloat(val);
+            if (isNaN(n)) return '';
+            // Handle 0-1 metrics (Context / Lexical) vs 1-10 metrics (Judge)
+            const isZeroOne = ['Faithfulness', 'Relevance', 'BERTScore', 'ROUGE-L', 'BLEU', 'METEOR'].includes(colName);
+            const norm = isZeroOne ? n * 10 : n;
+            if (norm >= 8) return 'high-score';
+            if (norm >= 5) return 'mid-score';
+            return 'low-score';
+        }
+
+        async function load() {
+            const file = new URLSearchParams(window.location.search).get('file');
+            if (!file) return;
+            document.getElementById('file-title').innerText = file.replace(/_/g, ' ').replace('.csv','').replace('.json','');
+
+            try {
+                const res = await fetch(`${API_BASE}/api/sheet/${file}`, { headers: { 'Authorization': 'Bearer test-token' } });
+                const responseData = await res.json();
+                
+                let data = [];
+                if (file.endsWith('.csv')) {
+                    data = responseData.data;
+                } else {
+                    // For JSON, it might be a direct array or wrapped in .data
+                    data = Array.isArray(responseData) ? responseData : (responseData.data || []);
+                }
+
+                if (data && data.length > 0) {
+                    renderDistributions(data);
+                    renderTable(data);
+                } else {
+                    document.getElementById('table-root').innerHTML = '<p style="text-align:center; padding:3rem; color:var(--text-muted);">No records found in this dataset.</p>';
+                }
+            } catch(e) { 
+                console.error(e);
+                document.getElementById('table-root').innerHTML = '<p style="text-align:center; padding:3rem; color:var(--accent);">Error loading dataset components.</p>';
+            }
+        }
+
+        function renderDistributions(data) {
+            const distRoot = document.getElementById('distributions-root');
+            distRoot.innerHTML = '';
+            
+            const headers = Object.keys(data[0]);
+            const availableMetrics = EVAL_COLS.filter(m => headers.includes(m));
+
+            availableMetrics.forEach(m => {
+                const divId = `dist-${m}`;
+                distRoot.insertAdjacentHTML('beforeend', `
+                    <div class="dist-card">
+                        <h4 style="margin-bottom:1rem; font-size:0.8rem; text-align:center; color:var(--primary);">${m.toUpperCase()}</h4>
+                        <div id="${divId}" style="height: 220px;"></div>
+                    </div>
+                `);
+
+                const scores = data.map(d => d[m]).filter(v => typeof v === 'number');
+                const isZeroOne = ['Faithfulness', 'Relevance', 'BERTScore', 'ROUGE-L', 'BLEU', 'METEOR'].includes(m);
+
+                const trace = [{
+                    x: scores,
+                    type: 'histogram',
+                    marker: { color: isZeroOne ? '#64b5f6' : '#0d47a1' },
+                    nbinsx: 10
+                }];
+                
+                const layout = {
+                    margin: {t:10, b:30, l:30, r:10},
+                    font: {family: 'Inter', size: 9},
+                    xaxis: { range: isZeroOne ? [0, 1] : [0, 10], gridcolor: '#f1f5f9' },
+                    yaxis: { gridcolor: '#f1f5f9' },
+                    plot_bgcolor: 'rgba(0,0,0,0)',
+                    paper_bgcolor: 'rgba(0,0,0,0)'
+                };
+
+                Plotly.newPlot(divId, trace, layout, {displayModeBar: false});
+            });
+        }
+
+        function renderTable(data) {
+            if (!data || data.length === 0) return;
+            
+            // DYNAMICALLY GET ALL HEADERS
+            const allHeaders = Object.keys(data[0]);
+            
+            let html = '<table class="display-table inspector-table"><thead><tr>';
+            allHeaders.forEach(h => html += `<th>${h.replace(/_/g, ' ')}</th>`);
+            html += '</tr></thead><tbody>';
+
+            data.forEach(row => {
+                html += '<tr>';
+                allHeaders.forEach(h => {
+                    let val = row[h];
+                    if(val === undefined || val === null || val === "") val = "-";
+                    
+                    if(EVAL_COLS.includes(h)) {
+                        const scoreVal = typeof val === 'number' ? val.toFixed(3) : val;
+                        html += `<td><span class="score-pill ${getScoreClass(val, h)}">${scoreVal}</span></td>`;
+                    } else {
+                        // Truncate long text for table viewability but keep it accessible
+                        let strVal = String(val);
+                        if (strVal.length > 300) {
+                            html += `<td><div style="max-height:150px; overflow-y:auto;">${strVal.replace(/\n/g, '<br>')}</div></td>`;
+                        } else {
+                            html += `<td>${strVal.replace(/\n/g, '<br>')}</td>`;
+                        }
+                    }
+                });
+                html += '</tr>';
+            });
+            html += '</tbody></table>';
+            document.getElementById('table-root').innerHTML = DOMPurify.sanitize(html);
+        }
+
+        document.addEventListener('DOMContentLoaded', load);
+    </script>
+</body>
+</html>

@@ -1,0 +1,446 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RISK-RAG Portal - IIITD & RERF</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="static/css/style.css">
+    <style>
+        /* Specific Home Page Enhancements */
+        .hero-section {
+            background: linear-gradient(135deg, rgba(13, 71, 161, 0.05) 0%, rgba(25, 118, 210, 0.1) 100%);
+            padding: 8rem 2rem;
+            text-align: center;
+            border-bottom: 1px solid var(--border);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .hero-section::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background: radial-gradient(circle at 50% 50%, rgba(255,255,255,0.8) 0%, transparent 100%);
+            pointer-events: none;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 1;
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        .hero-title {
+            font-family: 'Libre Baskerville', serif;
+            font-size: 3.8rem;
+            color: var(--primary);
+            margin-bottom: 1.5rem;
+            line-height: 1.1;
+            letter-spacing: -1px;
+        }
+
+        .hero-subtitle {
+            font-family: 'Inter', sans-serif;
+            font-size: 1.3rem;
+            color: var(--text-muted);
+            margin-bottom: 3rem;
+            line-height: 1.6;
+            font-weight: 400;
+            max-width: 800px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .launch-btn {
+            padding: 1.2rem 3rem;
+            font-size: 1.1rem;
+            font-weight: 700;
+            border-radius: 50px;
+            box-shadow: 0 10px 25px rgba(13, 71, 161, 0.2);
+            transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .launch-btn:hover {
+            transform: translateY(-3px) scale(1.02);
+            box-shadow: 0 15px 35px rgba(13, 71, 161, 0.3);
+        }
+
+        /* Detailed Content Sections */
+        .elaboration-section {
+            padding: 6rem 2rem;
+            background: white;
+        }
+
+        .section-grid {
+            display: grid;
+            grid-template-columns: 1fr 1.2fr;
+            gap: 4rem;
+            align-items: center;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .content-block h2 {
+            font-size: 2.2rem;
+            margin-bottom: 1.5rem;
+            line-height: 1.3;
+        }
+
+        .content-block p {
+            font-size: 1.1rem;
+            color: var(--text-muted);
+            margin-bottom: 1.5rem;
+            line-height: 1.8;
+        }
+
+        .highlight-list {
+            list-style: none;
+            margin-top: 2rem;
+        }
+
+        .highlight-list li {
+            display: flex;
+            align-items: flex-start;
+            gap: 15px;
+            margin-bottom: 1.2rem;
+            font-weight: 600;
+            color: var(--text-main);
+        }
+
+        .highlight-list i {
+            color: var(--secondary);
+            margin-top: 5px;
+        }
+
+        /* Mission Section */
+        .mission-banner {
+            background: var(--primary);
+            color: white;
+            padding: 5rem 2rem;
+            text-align: center;
+        }
+
+        .mission-content {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .mission-content h2 {
+            color: white;
+            margin-bottom: 1.5rem;
+        }
+
+        /* Technical Info */
+        .tech-overview {
+            padding: 6rem 2rem;
+            background: var(--bg-page);
+        }
+
+        .tech-card-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 2rem;
+            max-width: 1200px;
+            margin: 3rem auto 0;
+        }
+
+        .tech-card {
+            background: white;
+            padding: 2.5rem;
+            border-radius: 16px;
+            border: 1px solid var(--border);
+            box-shadow: var(--shadow-sm);
+        }
+
+        .tech-card h4 {
+            color: var(--primary);
+            margin-bottom: 1rem;
+            font-size: 1.1rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            padding: 4rem 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .feature-card {
+            background: white;
+            padding: 2.5rem;
+            border-radius: 16px;
+            border: 1px solid var(--border);
+            transition: all 0.4s cubic-bezier(0.165, 0.84, 0.44, 1);
+            position: relative;
+            overflow: hidden;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .feature-card:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-lg);
+            border-color: var(--primary-light);
+        }
+
+        .feature-card::after {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0; height: 4px;
+            background: linear-gradient(90deg, var(--primary) 0%, var(--secondary) 100%);
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .feature-card:hover::after {
+            opacity: 1;
+        }
+
+        .feature-icon {
+            font-size: 2.5rem;
+            color: var(--primary);
+            margin-bottom: 1.5rem;
+            background: var(--primary-light);
+            width: 70px; height: 70px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 16px;
+        }
+
+        .feature-title {
+            font-family: 'Inter', sans-serif;
+            font-size: 1.3rem;
+            font-weight: 700;
+            color: var(--text-main);
+            margin-bottom: 1rem;
+        }
+
+        .feature-desc {
+            color: var(--text-muted);
+            line-height: 1.6;
+            font-size: 0.95rem;
+        }
+
+        .institutions-banner {
+            background: #fff;
+            padding: 3rem 2rem;
+            text-align: center;
+            border-top: 1px solid var(--border);
+            border-bottom: 1px solid var(--border);
+        }
+
+        .institutions-text {
+            font-family: 'Inter', sans-serif;
+            font-size: 1rem;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            font-weight: 600;
+            margin-bottom: 1.5rem;
+        }
+        
+        .institutions-logos {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 4rem;
+            font-family: 'Libre Baskerville', serif;
+            font-size: 1.5rem;
+            color: var(--text-main);
+            font-weight: 700;
+        }
+        
+        .logo-item {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+    </style>
+<link rel="icon" type="image/x-icon" href="static/img/favicon.ico">
+</head>
+<body>
+
+    <header>
+        <div class="brand-area">
+            <img src="static/img/IIITD_logo.png" alt="IIITD" class="brand-logo">
+            <div class="brand-text-wrapper">
+                <a href="index.html" class="brand-name">RISK-RAG</a>
+                <div class="brand-tagline">Knowledge Engine</div>
+            </div>
+        </div>
+        <nav>
+            <ul>
+                <li><a href="index.html" class="active">Home</a></li>
+                <li><a href="explorer.html">Assistant</a></li>
+                <li><a href="workflow.html">Workflow</a></li>
+                <li><a href="papers.html">Paper List</a></li>
+                <li><a href="retrieval.html">Retrieval</a></li>
+                <li><a href="models.html">Models</a></li>
+                <li><a href="benchmarks.html">Benchmarks</a></li>
+                <li><a href="datasets.html">Datasets</a></li>
+                <li><a href="contributors.html">Team</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main id="main-viewport">
+        <!-- Hero Section -->
+        <section class="hero-section">
+            <div class="hero-content">
+                <h1 class="hero-title">RISK-RAG:<br>Radiation-Induced Senescence Knowledge Retrieval and Augmented Generation</h1>
+                <div style="display: inline-block; padding: 10px 25px; background: #fff3cd; color: #856404; border: 1px solid #ffeeba; border-radius: 8px; font-weight: 700; margin-bottom: 2.5rem; font-family: 'Inter'; box-shadow: 0 4px 15px rgba(0,0,0,0.05);">
+                    <i class="fa-solid fa-clock-rotate-left" style="margin-right: 10px;"></i> STATUS: PUBLICATION PENDING (NOT FOR DISTRIBUTION)
+                </div>
+                <p class="hero-subtitle">
+                    A retrieval-augmented generation (RAG) framework for evidence-grounded exploration of the literature on radiation-induced immunosenescence.
+                </p>
+                <a href="explorer.html" class="btn primary-btn launch-btn">
+                    Start Research Investigation <i class="fa-solid fa-microscope"></i>
+                </a>
+            </div>
+        </section>
+
+        <!-- Institutions Banner -->
+        <section class="institutions-banner">
+            <div class="institutions-text">A Joint Collaborative Project</div>
+            <div class="institutions-logos">
+                <div class="logo-item"><img src="static/img/IIITD_logo.png" alt="IIITD" style="height: 45px;"></div>
+                <div style="width: 2px; height: 30px; background: var(--border);"></div>
+                <div class="logo-item"><i class="fa-solid fa-atom" style="color:var(--secondary); font-size: 2rem;"></i> RERF</div>
+            </div>
+        </section>
+
+        <!-- Detailed Elaboration Section 1 -->
+        <section class="elaboration-section">
+            <div class="section-grid">
+                <div class="content-block">
+                    <h2>Exploring Radiation and<br>Immune Aging Literature</h2>
+                    <p>
+                        Ionizing radiation can induce persistent changes in immune function, several of which resemble features of immune aging. The relevant evidence is spread across decades of work in radiation biology, immunology, aging research, hematology, epidemiology and molecular biology, with particular emphasis in this collection on studies of the RERF cohorts, including atomic bomb survivors.
+                    </p>
+                    <p>
+                        The portal combines keyword and semantic search with a language model, which drafts an answer from the retrieved passages and returns those passages for checking.
+                    </p>
+                </div>
+                <div class="feature-card" style="padding: 3rem; background: var(--primary-light); border: none;">
+                    <h3 style="margin-bottom: 1.5rem;">Example Topics in the Literature</h3>
+                    <ul class="highlight-list">
+                        <li><i class="fa-solid fa-check-double"></i> Radiation-associated changes in immune cell populations.</li>
+                        <li><i class="fa-solid fa-check-double"></i> Infection, inflammation and immune aging.</li>
+                        <li><i class="fa-solid fa-check-double"></i> Cellular senescence, epigenetic and telomere changes.</li>
+                        <li><i class="fa-solid fa-check-double"></i> Dose-related findings in exposed populations and experimental studies.</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- Knowledge Domain Pillars -->
+        <section class="elaboration-section" style="background: var(--bg-page); padding-top: 0;">
+            <div class="container" style="padding-top: 0;">
+                <div style="text-align: center; margin-bottom: 4rem;">
+                    <h2 style="margin-bottom: 1rem;">Core Research Dimensions</h2>
+                    <p style="color: var(--text-muted); max-width: 700px; margin: 0 auto;">
+                        Four examples of topics covered by the literature collection.
+                    </p>
+                </div>
+                
+                <div class="card-grid">
+                    <div class="feature-card">
+                        <div class="feature-icon" style="background: white;"><i class="fa-solid fa-dna" style="font-size: 1.5rem;"></i></div>
+                        <h4 style="margin-bottom: 1rem;">Stem Cell Dynamics</h4>
+                        <p class="feature-desc">Literature on age- and radiation-related changes in hematopoietic stem and progenitor cells.</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon" style="background: white;"><i class="fa-solid fa-diagram-project" style="font-size: 1.5rem;"></i></div>
+                        <h4 style="margin-bottom: 1rem;">Immune Subset Mapping</h4>
+                        <p class="feature-desc">Literature on changes in T cells, B cells, NK cells and dendritic cells.</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon" style="background: white;"><i class="fa-solid fa-lungs" style="font-size: 1.5rem;"></i></div>
+                        <h4 style="margin-bottom: 1rem;">Organ-Specific Aging</h4>
+                        <p class="feature-desc">Literature on thymic involution and age-related disease outcomes.</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon" style="background: white;"><i class="fa-solid fa-vial-circle-check" style="font-size: 1.5rem;"></i></div>
+                        <h4 style="margin-bottom: 1rem;">Inflammatory Biomarkers</h4>
+                        <p class="feature-desc">Literature on inflammatory markers and cytokines.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Mission Banner -->
+        <section class="mission-banner">
+            <div class="mission-content">
+                <h2 style="font-family: 'Libre Baskerville';">Bridging Data and Discovery</h2>
+                <p style="font-size: 1.2rem; opacity: 0.9; line-height: 1.7;">
+                    "Our aim is to make a large, scattered literature searchable, with the supporting passages shown alongside each answer."
+                </p>
+            </div>
+        </section>
+
+        <!-- Technical Capabilities -->
+        <section class="tech-overview">
+            <div class="container" style="padding-top: 0;">
+                <div style="text-align: center; margin-bottom: 4rem;">
+                    <h2 style="margin-bottom: 1rem;">System Capabilities</h2>
+                    <p style="color: var(--text-muted); max-width: 600px; margin: 0 auto;">
+                        The RISK-RAG engine combines hybrid retrieval with answer generation and shows its sources.
+                    </p>
+                </div>
+
+                <div class="tech-card-grid">
+                    <div class="tech-card">
+                        <h4>Corpus</h4>
+                        <p>Our pipeline indexes the full text of 4,655 PubMed Central papers (plus 777 abstract-only records; 5,432 documents in total), capturing methods and results text.</p>
+                    </div>
+                    <div class="tech-card">
+                        <h4>Hybrid Retrieval</h4>
+                        <p>We combine <strong>BM25 Keyword Matching</strong> with <strong>BGE Dense Embeddings</strong>. An α = 0.2 weighting combines exact term matching with semantic similarity.</p>
+                    </div>
+                    <div class="tech-card">
+                        <h4>Evidence-Grounded</h4>
+                        <p>The retrieved passages and their PubMed IDs (PMIDs) are returned with every answer, so that the supporting evidence can be inspected and verified. A returned passage does not by itself show that every statement in the answer is supported.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Feature Grid (Summary) -->
+        <section class="features-grid" style="padding-top: 0;">
+            <div class="feature-card">
+                <div class="feature-icon"><i class="fa-solid fa-chart-line"></i></div>
+                <h3 class="feature-title">Model Benchmarks</h3>
+                <p class="feature-desc">Benchmarked on 147 expert-written questions with 15 open-source models (1.6B to 116.8B parameters) in three conditions (closed-book, zero-shot, few-shot), using reference-based LLM-judge, text-similarity and passage-based metrics.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon"><i class="fa-solid fa-database"></i></div>
+                <h3 class="feature-title">Benchmark Questions</h3>
+                <p class="feature-desc">147 questions prepared by RERF experts, with reference answers drafted by GPT-OSS-120B and reviewed by RERF experts.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon"><i class="fa-solid fa-timeline"></i></div>
+                <h3 class="feature-title">Full Lifecycle</h3>
+                <p class="feature-desc">Steps from PubMed collection to portal deployment, documented in the project workflow.</p>
+            </div>
+        </section>
+
+        <footer>
+            <p class="footer-bold">Indraprastha Institute of Information Technology Delhi (IIITD) & Radiation Effects Research Foundation (RERF)</p>
+            <p>Evidence-Grounded Knowledge Engine | Developed by Prateek Paul (IIITD)</p>
+        </footer>
+    </main>
+
+</body>
+</html>

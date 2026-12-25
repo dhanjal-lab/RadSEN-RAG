@@ -1,0 +1,16 @@
+Model,Composite_Score,Rank,Reported_Composite
+Qwen_Qwen2.5-7B-Instruct,0.9592,1,0.9468
+llama4_latest,0.9242,2,0.951
+gemma3_27b,0.9084,3,0.9463
+gpt-oss_120b,0.895,4,0.9324
+llama3.1_8b,0.8476,5,0.8204
+meta-llama_Llama-3.2-3B-Instruct,0.842,6,0.8722
+ContactDoctor_Bio-Medical-Llama-3-8B,0.7873,7,0.8024
+openbuddy_openbuddy-llama3-8b-v21.1-8k,0.7716,8,0.7797
+deepseek-ai_deepseek-llm-7b-chat,0.752,9,0.7674
+mistralai_Mistral-7B-Instruct-v0.3,0.7485,10,0.7558
+BioMistral_BioMistral-7B-DARE,0.6918,11,0.6819
+deepseek-ai_deepseek-coder-6.7b-instruct,0.2131,12,0.0648
+microsoft_BioGPT-Large,0.1752,13,0.3755
+microsoft_BioGPT-Large-PubMedQA,0.1723,14,0.3694
+stanford-crfm_BioMedLM,0.0,15,0.2451

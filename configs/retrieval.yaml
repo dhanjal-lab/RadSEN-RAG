@@ -1,0 +1,33 @@
+# RISK-RAG Production Retrieval Configuration
+
+chunking:
+  chunk_size_chars: 2000
+  chunk_overlap_chars: 200
+  min_chunk_length: 50
+
+dense_model:
+  name: "BAAI/bge-base-en-v1.5"
+  embedding_dim: 768
+  max_length: 512
+  instruction: "Represent this sentence for searching relevant passages: "
+  index_type: "IndexFlatIP"
+  metric: "inner_product"
+
+sparse_model:
+  algorithm: "BM25Okapi"
+  k1: 1.5
+  b: 0.75
+  tokenizer: "regex_word_lower"
+
+production_pipeline:
+  strategy: "single_query_hybrid_convex"
+  alpha: 0.2                  # 0.2 * Dense + 0.8 * Sparse
+  top_k: 10                   # Top-10 retrieved context passages
+  candidate_pool_size: 20     # Max candidate pool per retriever
+  normalization: "min_max"    # Min-max normalization over candidate union
+
+evaluated_alternatives:
+  multi_query_expansion:
+    enabled: false            # Evaluated in Table 3 ablation; disabled in production
+    variations: 3
+    latency_overhead_s: 5.0   # measured: median 5.70 s with multi-query expansion versus 0.77 s single-query (data/tables_figures/latency_benchmark_summary.csv)

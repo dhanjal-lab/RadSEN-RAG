@@ -1,0 +1,10 @@
+# SOURCE: analysis/07_scripts/04_generate/run_generation_closedbook_v2.py (Lines 105-115)
+# CONDITION: Closed-Book Baseline (No retrieval, no context)
+
+# Standard Prompt Template:
+Question: {question}
+Answer scientifically.
+
+# For Mistral / BioMistral Models (Native Instruction Syntax):
+<s>[INST] Question: {question}
+Answer scientifically. [/INST]

@@ -1,0 +1,11 @@
+Corpus Dimension,Count,Percentage / Metric,Details
+Total Metadata Records,7301,100.0%,Coverage spanning May 1949 – November 2025
+Indexed Documents in Corpus,5432,74.4% of total collection,Unique digital documents indexed in vector DB
+- PMC Full Text XML Articles,4655,85.7% of indexed corpus,Cleaned structured full-text XML
+- PubMed Abstract Articles,777,14.3% of indexed corpus,Structured abstracts via NCBI E-utilities API
+Total Text Chunks (2000 chars),94047,100.0%,Standard 2000-char sliding window with 200-char overlap
+- Chunks from PMC Full Text,93043,98.93% of chunks,Extracted from 4655 full-text XML documents
+- Chunks from PubMed Abstracts,1004,1.07% of chunks,Extracted from 777 abstract documents
+Embedding Vector Space,94047,768 dimensions,BAAI/bge-base-en-v1.5 FAISS IndexFlatIP
+Lexical Index Space,94047,Exact BM25 vocabulary,"Rank-BM25 (k1=1.5, b=0.75)"
+Corpus Publication Period,May 1949 – November 2025,76-year longitudinal span,Spans foundational radiobiology to modern radiation immunology

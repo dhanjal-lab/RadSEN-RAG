@@ -1,0 +1,29 @@
+# RISK-RAG Relative Repository Paths Configuration
+# Note: All paths are relative to repository root.
+
+corpus:
+  records_7301: "data/corpus/records_7301.csv"
+  indexed_documents_5432: "data/corpus/indexed_documents_5432.csv"
+  chunks_parquet: "data/corpus/all_chunks.parquet"  # not shipped; rebuild with stage1_corpus (see REPRODUCE.md)
+
+retrieval:
+  bm25_index: "indices/bm25_index.pkl"
+  faiss_index: "indices/faiss_index.bin"
+  evaluation_results: "data/retrieval/measured_hits/retrieval_hits_per_question.csv"
+  alpha_grid: "data/tables_figures/table_s4_alpha_grid_measured.csv"
+
+benchmark:
+  golden_qa_json: "data/benchmark/golden_qa.json"
+  golden_qa_csv: "data/benchmark/golden_qa.csv"
+
+generation:
+  answers_dir: "data/generation"
+
+evaluation:
+  master_qa_sheet: "data/evaluation/master_qa_pairs_reported_metrics.csv"
+  master_summary_sheet: "data/evaluation/master_scores_summary.csv"
+  extras_dir: "data/evaluation/extras"
+
+tables_figures:
+  tables_dir: "data/tables_figures"
+  figures_dir: "figures"

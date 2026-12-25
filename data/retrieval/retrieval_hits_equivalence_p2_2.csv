@@ -1,0 +1,13 @@
+config,k,measured_recall,rebuilt_recall,num_differing_questions,differing_questions,exact_hit_vector_match
+2000c_single_alpha_0.2,1,0.102,0.102,0,None,True
+2000c_single_alpha_0.2,5,0.3673,0.3673,0,None,True
+2000c_single_alpha_0.2,10,0.4762,0.4762,0,None,True
+2000c_single_alpha_0.2,20,0.5714,0.5714,0,None,True
+2000c_single_alpha_0.2,50,0.6871,0.6871,0,None,True
+2000c_single_alpha_0.2,100,0.7687,0.7687,0,None,True
+2000c_single_alpha_0.6,1,0.1088,0.1088,0,None,True
+2000c_single_alpha_0.6,5,0.2993,0.2993,0,None,True
+2000c_single_alpha_0.6,10,0.4354,0.4354,0,None,True
+2000c_single_alpha_0.6,20,0.6054,0.6054,0,None,True
+2000c_single_alpha_0.6,50,0.7007,0.7007,0,None,True
+2000c_single_alpha_0.6,100,0.7755,0.7755,0,None,True

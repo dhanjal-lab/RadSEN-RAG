@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Paper Database - RISK-RAG</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Libre+Baskerville:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="static/css/style.css">
+    <script src="https://cdn.plot.ly/plotly-2.25.2.min.js" integrity="sha384-kIW8v2UtFMvKjRSuXvClzSkXUW9Yw38cOFK6iSkOgBbm425jZL8Fp2X15blqjcTI" crossorigin="anonymous"></script>
+    <style>
+        .papers-container { background: white; padding: 2rem; border-radius: 12px; border: 1px solid var(--border); box-shadow: var(--shadow-sm); }
+        
+        /* Analytics Grid */
+        .analytics-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; margin-bottom: 2rem; }
+        .viz-card { background: #f8fafc; border-radius: 12px; padding: 1.5rem; border: 1px solid var(--border); }
+        
+        /* Advanced Filters */
+        .filter-ribbon { display: flex; gap: 1rem; margin-bottom: 2rem; flex-wrap: wrap; background: #fff; padding: 1.5rem; border-radius: 12px; border: 1px solid var(--border); align-items: center; }
+        .filter-group { display: flex; flex-direction: column; gap: 0.5rem; }
+        .filter-group label { font-size: 0.75rem; font-weight: 800; color: var(--text-muted); text-transform: uppercase; }
+        .filter-ribbon select, .filter-ribbon input { padding: 10px 15px; border-radius: 8px; border: 1.5px solid var(--border); outline: none; font-size: 0.9rem; min-width: 180px; }
+        .filter-ribbon input { flex: 1; min-width: 300px; }
+
+        .pagination-controls { display: flex; justify-content: center; align-items: center; gap: 1rem; margin-top: 2.5rem; padding-top: 1.5rem; border-top: 1px solid var(--border); }
+        .page-btn { background: white; border: 1px solid var(--border); padding: 8px 16px; border-radius: 8px; cursor: pointer; font-weight: 700; color: var(--text-main); transition: 0.2s; }
+        .page-btn:hover:not(:disabled) { background: var(--primary-light); color: var(--primary); border-color: var(--primary); }
+        .page-btn:disabled { opacity: 0.4; cursor: not-allowed; }
+        
+        .status-badge { padding: 4px 10px; border-radius: 20px; font-size: 0.7rem; font-weight: 800; text-transform: uppercase; }
+        .status-full { background: #dcfce7; color: #166534; }
+        .status-abs { background: #fef3c7; color: #92400e; }
+    </style>
+<link rel="icon" type="image/x-icon" href="static/img/favicon.ico">
+<script src="https://cdn.jsdelivr.net/npm/dompurify@3.3.2/dist/purify.min.js" integrity="sha384-8hAfZQ5Oqos5HLTHfR0sLvvwpcVI4fGhV+0Dj/HCcpkKaacivQs82XHmvLOnAhXn" crossorigin="anonymous"></script>
+</head>
+<body>
+
+    <header>
+        <div class="brand-area">
+            <img src="static/img/IIITD_logo.png" alt="IIITD" class="brand-logo">
+            <div class="brand-text-wrapper">
+                <a href="index.html" class="brand-name">RISK-RAG</a>
+                <div class="brand-tagline">Knowledge Engine</div>
+            </div>
+        </div>
+        <nav>
+            <ul>
+                <li><a href="index.html">Home</a></li>
+                <li><a href="explorer.html">Assistant</a></li>
+                <li><a href="workflow.html">Workflow</a></li>
+                <li><a href="papers.html" class="active">Paper List</a></li>
+                <li><a href="retrieval.html">Retrieval</a></li>
+                <li><a href="models.html">Models</a></li>
+                <li><a href="benchmarks.html">Benchmarks</a></li>
+                <li><a href="datasets.html">Datasets</a></li>
+                <li><a href="contributors.html">Team</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main id="main-viewport">
+        <div class="container">
+            <h1 style="margin-bottom: 1rem; font-family: 'Libre Baskerville';">Technical Corpus Explorer</h1>
+            <p style="color: var(--text-muted); margin-bottom: 2rem; max-width: 900px; line-height: 1.6;">
+                Access and analyze the library of 7,301 records collected for this project, of which 4,166 are in the retrieval index together with 1,266 papers added for the benchmark (5,432 indexed documents: 4,655 PubMed Central full texts and 777 abstract-only records). Full texts are parsed from PMC XML, including Methods, Results and Discussion. The <strong>Status Filter</strong> allows you to distinguish between papers with full body extraction and those where only the abstract is indexed.
+            </p>
+
+            <!-- DUAL ANALYTICS DASHBOARD -->
+            <div class="analytics-grid">
+                <div class="viz-card">
+                    <h3 style="font-size: 0.8rem; margin-bottom: 1rem; color: var(--primary); text-transform: uppercase; letter-spacing: 1px;">Publication Trend (Filtered)</h3>
+                    <div id="year-dist-plot" style="height: 220px;"></div>
+                </div>
+                <div class="viz-card">
+                    <h3 style="font-size: 0.8rem; margin-bottom: 1rem; color: var(--primary); text-transform: uppercase; letter-spacing: 1px;">Corpus Composition</h3>
+                    <div id="composition-plot" style="height: 220px;"></div>
+                </div>
+            </div>
+
+            <!-- SEARCH & SORT FILTERS -->
+            <div class="filter-ribbon">
+                <div class="filter-group" style="flex: 1;">
+                    <label>Search Metadata</label>
+                    <input type="text" id="paper-search" placeholder="Search by Title, PMID, Journal..." onkeyup="applyFilters()">
+                </div>
+                <div class="filter-group">
+                    <label>Sort By</label>
+                    <select id="sort-filter" onchange="applyFilters()">
+                        <option value="Year-desc">Newest First</option>
+                        <option value="Year-asc">Oldest First</option>
+                        <option value="PMID-asc">PMID (Low-High)</option>
+                        <option value="Title-asc">Title (A-Z)</option>
+                    </select>
+                </div>
+                <div class="filter-group">
+                    <label>Status Filter</label>
+                    <select id="status-filter" onchange="applyFilters()">
+                        <option value="all">All Records</option>
+                        <option value="true">Full-Text (XML)</option>
+                        <option value="false">Abstract Only</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="papers-container">
+                <div id="stats-info" style="font-weight: 800; color: var(--primary); margin-bottom: 1rem;">Loading database...</div>
+                
+                <div id="papers-table-root" style="overflow-x: auto;"></div>
+
+                <div class="pagination-controls">
+                    <button class="page-btn" id="prev-btn" onclick="changePage(-1)" disabled><i class="fa-solid fa-chevron-left"></i> Previous</button>
+                    <span id="page-indicator" style="font-weight: 700; color: var(--text-muted);">Page 1</span>
+                    <button class="page-btn" id="next-btn" onclick="changePage(1)">Next <i class="fa-solid fa-chevron-right"></i></button>
+                </div>
+            </div>
+        </div>
+        <footer>
+            <p class="footer-bold">Indraprastha Institute of Information Technology Delhi (IIITD) & Radiation Effects Research Foundation (RERF)</p>
+            <p>Evidence-Grounded Knowledge Engine | Developed by Prateek Paul (IIITD)</p>
+        </footer>
+    </main>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/PapaParse/5.4.1/papaparse.min.js" integrity="sha384-D/t0ZMqQW31H3az8ktEiNb39wyKnS82iFY52QPACM+IjKW3jDUhyIgh2PApRqJZs" crossorigin="anonymous"></script>
+    <script>
+        const API_BASE = `http://${window.location.hostname || 'localhost'}:8000`;
+        let ALL_DATA = [];
+        let FILTERED_DATA = [];
+        let CURRENT_PAGE = 1;
+        const PAGE_SIZE = 50;
+
+        async function init() {
+            try {
+                const res = await fetch(`${API_BASE}/api/raw_sheet/updated_paper_list_with_pmids.csv`, { headers: { 'Authorization': 'Bearer test-token' } });
+                const text = await res.text();
+                Papa.parse(text, {
+                    header: true, skipEmptyLines: true, dynamicTyping: true,
+                    complete: function(results) {
+                        ALL_DATA = results.data.filter(d => d.PMID);
+                        applyFilters();
+                    }
+                });
+            } catch(e) { document.getElementById('papers-table-root').innerHTML = "Error loading database."; }
+        }
+
+        function renderPlots(data) {
+            // 1. Line Plot (Years)
+            const yearCounts = {};
+            let fullTextCount = 0;
+            data.forEach(d => {
+                const y = parseInt(d.Year);
+                if(y > 1900) yearCounts[y] = (yearCounts[y] || 0) + 1;
+                
+                // ROBUST BOOLEAN CHECK
+                const val = String(d.Has_Full_Text).toLowerCase();
+                if(val === 'true' || d.Has_Full_Text === true) fullTextCount++;
+            });
+
+            const years = Object.keys(yearCounts).sort();
+            Plotly.newPlot('year-dist-plot', [{
+                x: years, y: years.map(y => yearCounts[y]),
+                type: 'scatter', fill: 'tozeroy', line: {color:'#0d47a1'}
+            }], { margin:{t:5,b:30,l:30,r:5}, plot_bgcolor:'rgba(0,0,0,0)', paper_bgcolor:'rgba(0,0,0,0)', xaxis:{gridcolor:'#f1f5f9'}, yaxis:{gridcolor:'#f1f5f9'} }, {responsive:true, displayModeBar:false});
+
+            // 2. Pie Plot (Composition)
+            const absCount = data.length - fullTextCount;
+            Plotly.newPlot('composition-plot', [{
+                values: [fullTextCount, absCount],
+                labels: ['Full-Text', 'Abstracts'],
+                type: 'pie',
+                hole: 0.4,
+                marker: { colors: ['#66bb6a', '#ffa726'] }
+            }], { margin:{t:5,b:5,l:5,r:5}, paper_bgcolor:'rgba(0,0,0,0)' }, {responsive:true, displayModeBar:false});
+        }
+
+        function applyFilters() {
+            const query = document.getElementById('paper-search').value.toLowerCase();
+            const sortVal = document.getElementById('sort-filter').value;
+            const statusVal = document.getElementById('status-filter').value;
+
+            // 1. Filter
+            FILTERED_DATA = ALL_DATA.filter(p => {
+                const matchesSearch = String(p.Title).toLowerCase().includes(query) || String(p.PMID).includes(query) || String(p.Journal).toLowerCase().includes(query);
+                const matchesStatus = statusVal === 'all' || String(p.Has_Full_Text).toLowerCase() === statusVal;
+                return matchesSearch && matchesStatus;
+            });
+
+            // 2. Sort
+            const [col, dir] = sortVal.split('-');
+            FILTERED_DATA.sort((a, b) => {
+                let vA = a[col], vB = b[col];
+                if(col === 'Year' || col === 'PMID') { vA = parseInt(vA)||0; vB = parseInt(vB)||0; }
+                if(dir === 'asc') return vA > vB ? 1 : -1;
+                return vA < vB ? 1 : -1;
+            });
+
+            CURRENT_PAGE = 1;
+            render();
+        }
+
+        function render() {
+            renderPlots(FILTERED_DATA);
+            const start = (CURRENT_PAGE - 1) * PAGE_SIZE;
+            const pageData = FILTERED_DATA.slice(start, start + PAGE_SIZE);
+            
+            let html = '<table class="display-table"><thead><tr><th>PMID</th><th>Title</th><th>Journal</th><th>Year</th><th>Status</th></tr></thead><tbody>';
+            pageData.forEach(row => {
+                const isFull = String(row.Has_Full_Text).toLowerCase() === 'true';
+                html += `<tr><td style="font-weight:700;">${row.PMID}</td><td style="font-size:0.85rem; max-width:500px;">${row.Title}</td><td>${row.Journal}</td><td>${row.Year}</td><td><span class="status-badge ${isFull?'status-full':'status-abs'}">${isFull?'Full-Text':'Abstract'}</span></td></tr>`;
+            });
+            html += '</tbody></table>';
+            
+            document.getElementById('papers-table-root').innerHTML = DOMPurify.sanitize(html);
+            document.getElementById('stats-info').innerText = `${FILTERED_DATA.length} Papers Found`;
+            document.getElementById('page-indicator').innerText = `Page ${CURRENT_PAGE} of ${Math.max(1, Math.ceil(FILTERED_DATA.length / PAGE_SIZE))}`;
+            document.getElementById('prev-btn').disabled = CURRENT_PAGE === 1;
+            document.getElementById('next-btn').disabled = CURRENT_PAGE >= Math.ceil(FILTERED_DATA.length / PAGE_SIZE);
+        }
+
+        function changePage(delta) { CURRENT_PAGE += delta; render(); window.scrollTo(0, 0); }
+        document.addEventListener('DOMContentLoaded', init);
+    </script>
+</body>
+</html>

@@ -1,0 +1,7 @@
+scope,condition,answers,empty,non_empty,any_citation_pct,source_n_pct,source_n_valid_pct,fabricated_source_n_closed_book
+instruction_tuned_12,closed_book,1764,0,1764,8.0,0.0,,0
+instruction_tuned_12,zero_shot,1764,0,1764,74.7,70.6,99.8,
+instruction_tuned_12,few_shot,1764,0,1764,76.5,73.3,99.9,
+all_15_models,closed_book,2205,2,2203,6.6,0.0,,0
+all_15_models,zero_shot,2205,0,2205,63.4,59.0,99.8,
+all_15_models,few_shot,2205,0,2205,69.8,66.4,99.9,

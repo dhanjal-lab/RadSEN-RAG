@@ -1,0 +1,5 @@
+configuration,total_rows,faithfulness_exact_matches,faithfulness_match_pct,relevance_exact_matches,relevance_match_pct,both_exact_matches,both_match_pct,reproduces_ge_90pct
+temp0.1_seed0_tokens50,300,141,47.0,189,63.0,123,41.0,False
+temp0.1_seed1_tokens50,300,147,49.0,187,62.33333333333333,133,44.333333333333336,False
+temp0.1_seed2_tokens50,300,138,46.0,188,62.66666666666667,123,41.0,False
+greedy_tokens50,300,142,47.333333333333336,191,63.66666666666667,132,44.0,False

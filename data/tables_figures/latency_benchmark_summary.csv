@@ -1,0 +1,4 @@
+Stage,Median_s,IQR_s,Q1_s,Q3_s,Mean_s,Std_s
+Single-Query Hybrid Retrieval (top 10),0.7688,0.2044,0.701,0.9054,0.7862,0.1341
+Multi-Query Expansion (3 rewrites) + Retrieval,5.7023,1.2595,4.9536,6.2131,5.6845,0.8517
+Qwen2.5-7B-Instruct Generation (512 token cap),24.5288,0.6672,24.0956,24.7628,24.3439,0.809

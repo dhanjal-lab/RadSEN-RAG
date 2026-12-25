@@ -1,0 +1,19 @@
+# SOURCE: analysis/07_scripts/04_generate/10_generate_diverse_sizes.py (Lines 71-110)
+# CONDITION: Few-Shot RAG (2-shot RAG production standard)
+
+<|im_start|>system
+You are an expert scientific assistant specializing in immunology and radiation effects. Use the provided context to answer the user's question accurately and comprehensively. Cite the sources (e.g., 'Source 1', 'Source 2') in your answer where appropriate. If the context does not contain enough information to answer the question, state that you don't know.<|im_end|>
+<|im_start|>user
+
+### Examples:
+Question: Are circulating hematopoietic stem and progenitor cell frequencies altered in aged humans?
+Answer: Aging in humans is associated with a decline in the overall number of circulating hematopoietic stem and progenitor cells (cHSPCs). Studies of peripheral blood have shown that the total cHSPC count drops with age, while the remaining cells become enriched for primitive, lymphoid- and erythroid-biased subpopulations. Source: Source 1.
+
+Question: Are peripheral blood dendritic cell frequencies altered with age in humans?
+Answer: Peripheral blood dendritic cell (DC) frequencies are not static throughout life; they vary with age. Several studies report that the proportion of plasmacytoid and myeloid DC subsets changes from early childhood to adulthood, with noticeable declines as individuals age. Source: Source 2.
+
+Context:
+{context_passages}
+
+Question: {question}<|im_end|>
+<|im_start|>assistant

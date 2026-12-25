@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Datasets - RISK-RAG</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Merriweather:wght@300;400;700&family=Libre+Baskerville:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="static/css/style.css">
+<link rel="icon" type="image/x-icon" href="static/img/favicon.ico">
+</head>
+<body>
+
+    <header>
+        <div class="brand-area">
+            <img src="static/img/IIITD_logo.png" alt="IIITD" class="brand-logo">
+            <div class="brand-text-wrapper">
+                <a href="index.html" class="brand-name">RISK-RAG</a>
+                <div class="brand-tagline">Knowledge Engine</div>
+            </div>
+        </div>
+        <nav>
+            <ul>
+                <li><a href="index.html">Home</a></li>
+                <li><a href="explorer.html">Assistant</a></li>
+                <li><a href="workflow.html">Workflow</a></li>
+                <li><a href="papers.html">Paper List</a></li>
+                <li><a href="retrieval.html">Retrieval</a></li>
+                <li><a href="models.html">Models</a></li>
+                <li><a href="benchmarks.html">Benchmarks</a></li>
+                <li><a href="datasets.html" class="active">Datasets</a></li>
+                <li><a href="contributors.html">Team</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main id="main-viewport">
+        <div class="container" style="text-align: center;">
+            <h1 style="margin-bottom: 1rem; font-family: 'Libre Baskerville'; font-size: 3rem;">Research Data Collections</h1>
+            <p style="color: var(--text-muted); margin-bottom: 4rem; max-width: 800px; margin-left: auto; margin-right: auto; font-size: 1.1rem; line-height: 1.8;">
+                Benchmark questions, reference answers and per-model outputs partitioned by prompting strategy.
+            </p>
+
+            <!-- DATA CENSUS GRID -->
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 2rem; margin-bottom: 5rem;">
+                <div style="background: white; padding: 2rem; border-radius: 20px; border: 1px solid var(--border); box-shadow: var(--shadow-sm);">
+                    <div style="font-size: 2.5rem; font-weight: 800; color: var(--accent); margin-bottom: 0.5rem;">7,301</div>
+                    <div style="font-size: 0.75rem; font-weight: 800; color: var(--primary); text-transform: uppercase; letter-spacing: 1px;">Records Collected</div>
+                </div>
+                <div style="background: white; padding: 2rem; border-radius: 20px; border: 1px solid var(--border); box-shadow: var(--shadow-sm);">
+                    <div style="font-size: 2.5rem; font-weight: 800; color: var(--primary); margin-bottom: 0.5rem;">5,432</div>
+                    <div style="font-size: 0.75rem; font-weight: 800; color: var(--accent); text-transform: uppercase; letter-spacing: 1px;">Indexed Documents</div>
+                </div>
+                <div style="background: white; padding: 2rem; border-radius: 20px; border: 1px solid var(--border); box-shadow: var(--shadow-sm);">
+                    <div style="font-size: 2.5rem; font-weight: 800; color: var(--primary); margin-bottom: 0.5rem;">147</div>
+                    <div style="font-size: 0.75rem; font-weight: 800; color: var(--accent); text-transform: uppercase; letter-spacing: 1px;">Benchmark Questions</div>
+                </div>
+                <div style="background: white; padding: 2rem; border-radius: 20px; border: 1px solid var(--border); box-shadow: var(--shadow-sm);">
+                    <div style="font-size: 2.5rem; font-weight: 800; color: var(--primary); margin-bottom: 0.5rem;">45</div>
+                    <div style="font-size: 0.75rem; font-weight: 800; color: var(--accent); text-transform: uppercase; letter-spacing: 1px;">Model Configurations</div>
+                </div>
+            </div>
+            
+            <div class="tab-container">
+                <button class="tab-link active" onclick="openDatasetTab(event, 'all-list')">View All</button>
+                <button class="tab-link" onclick="openDatasetTab(event, 'fewshot-list')">Few-Shot</button>
+                <button class="tab-link" onclick="openDatasetTab(event, 'zeroshot-list')">Zero-Shot</button>
+                <button class="tab-link" onclick="openDatasetTab(event, 'baseline-list')">Baselines</button>
+                <button class="tab-link" onclick="openDatasetTab(event, 'goldens-list')">Golden Data</button>
+            </div>
+
+            <div id="dataset-tabs-content">
+                <div id="all-list" class="dataset-tab-content active"><div class="card-grid"></div></div>
+                <div id="fewshot-list" class="dataset-tab-content"><div class="card-grid"></div></div>
+                <div id="zeroshot-list" class="dataset-tab-content"><div class="card-grid"></div></div>
+                <div id="baseline-list" class="dataset-tab-content"><div class="card-grid"></div></div>
+                <div id="goldens-list" class="dataset-tab-content"><div class="card-grid"></div></div>
+            </div>
+        </div>
+
+        <footer>
+            <p class="footer-bold">Indraprastha Institute of Information Technology Delhi (IIITD) & Radiation Effects Research Foundation (RERF)</p>
+            <p>Evidence-Grounded Knowledge Engine | Developed by Prateek Paul (IIITD)</p>
+        </footer>
+    </main>
+
+    <script src="https://cdn.jsdelivr.net/npm/dompurify@3.3.2/dist/purify.min.js" integrity="sha384-8hAfZQ5Oqos5HLTHfR0sLvvwpcVI4fGhV+0Dj/HCcpkKaacivQs82XHmvLOnAhXn" crossorigin="anonymous"></script>
+    <script src="static/js/app.js"></script>
+</body>
+</html>

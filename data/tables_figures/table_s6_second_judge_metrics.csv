@@ -1,0 +1,13 @@
+Metric,Condition,Judge1_Mean,Judge2_Mean,Spearman_Rho,Quadratic_Kappa,N_Valid
+Correctness,all,8.411,7.347,0.537,0.487,1698
+Correctness,closed_book,8.244,7.568,0.551,0.54,565
+Correctness,zero_shot,8.473,7.245,0.554,0.447,564
+Correctness,few_shot,8.514,7.228,0.568,0.487,569
+Completeness,all,7.621,7.503,0.498,0.499,1763
+Completeness,closed_book,7.057,7.551,0.43,0.443,587
+Completeness,zero_shot,7.835,7.386,0.523,0.48,588
+Completeness,few_shot,7.97,7.572,0.602,0.58,588
+Hallucination,all,8.357,6.149,0.448,0.281,1694
+Hallucination,closed_book,8.289,6.784,0.481,0.336,549
+Hallucination,zero_shot,8.411,5.793,0.458,0.25,574
+Hallucination,few_shot,8.37,5.898,0.43,0.273,571

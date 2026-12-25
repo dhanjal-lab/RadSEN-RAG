@@ -1,0 +1,9 @@
+Condition,Comparison,Judge_Quantisation,Observed_Diff,CI_Lower,CI_Upper
+few_shot,Qwen minus Gemma3,NF4,0.037,0.009,0.067
+few_shot,Qwen minus Llama4,NF4,0.072,0.043,0.1
+few_shot,Qwen minus Gemma3,FP4,0.036,0.004,0.069
+few_shot,Qwen minus Llama4,FP4,0.055,0.02,0.085
+zero_shot,Qwen minus Gemma3,NF4,0.042,0.016,0.071
+zero_shot,Qwen minus Llama4,NF4,0.039,0.009,0.068
+zero_shot,Qwen minus Gemma3,FP4,0.025,-0.005,0.061
+zero_shot,Qwen minus Llama4,FP4,0.011,-0.022,0.045

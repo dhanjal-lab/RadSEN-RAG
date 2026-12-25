@@ -1,0 +1,19 @@
+model_name,provider_repo,backend,revision_or_digest,parameters,quantization,cache_path,source_provenance
+Qwen2.5-7B-Instruct,Qwen/Qwen2.5-7B-Instruct,HuggingFace,a09a35458c702b33eeacc393d103063234e8bc28,7.6B,4-bit NF4,~/.cache/huggingface/hub/models--Qwen--Qwen2.5-7B-Instruct,HuggingFace cache snapshot hash
+BioMistral-7B-DARE,BioMistral/BioMistral-7B-DARE,HuggingFace,588fca722fbffc46eab97cbe610d4203f303add8,7.2B,4-bit NF4,~/.cache/huggingface/hub/models--BioMistral--BioMistral-7B-DARE,HuggingFace cache snapshot hash
+Bio-Medical-Llama-3-8B,ContactDoctor/Bio-Medical-Llama-3-8B,HuggingFace,d71486ab8c920f34afe37ec8a21c2035b83d7b2d,8.0B,4-bit NF4,~/.cache/huggingface/hub/models--ContactDoctor--Bio-Medical-Llama-3-8B,HuggingFace cache snapshot hash
+DeepSeek-LLM-7B-Chat,deepseek-ai/deepseek-llm-7b-chat,HuggingFace,afbda8b347ec881666061fa67447046fc5164ec8,6.9B,4-bit NF4,~/.cache/huggingface/hub/models--deepseek-ai--deepseek-llm-7b-chat,HuggingFace cache snapshot hash
+DeepSeek-Coder-6.7B-Instruct,deepseek-ai/deepseek-coder-6.7b-instruct,HuggingFace,e5d64addd26a6a1db0f9b863abf6ee3141936807,6.7B,4-bit NF4,~/.cache/huggingface/hub/models--deepseek-ai--deepseek-coder-6.7b-instruct,HuggingFace cache snapshot hash
+Llama-3.2-3B-Instruct,meta-llama/Llama-3.2-3B-Instruct,HuggingFace,0cb88a4f764b7a12671c53f0838cd831a0843b95,3.2B,4-bit NF4,~/.cache/huggingface/hub/models--meta-llama--Llama-3.2-3B-Instruct,HuggingFace cache snapshot hash
+Mistral-7B-Instruct-v0.3,mistralai/Mistral-7B-Instruct-v0.3,HuggingFace,c170c708c41dac9275d15a8fff4eca08d52bab71,7.2B,4-bit NF4,~/.cache/huggingface/hub/models--mistralai--Mistral-7B-Instruct-v0.3,HuggingFace cache snapshot hash
+OpenBuddy-Llama3-8B,openbuddy/openbuddy-llama3-8b-v21.1-8k,HuggingFace,658508bce03ccd61cea9657e0357bd4cd10503ba,8.0B,4-bit NF4,~/.cache/huggingface/hub/models--openbuddy--openbuddy-llama3-8b-v21.1-8k,HuggingFace cache snapshot hash
+BioMedLM,stanford-crfm/BioMedLM,HuggingFace,530bb454c77b49f9390c27ccddada9e34bb6629b,2.7B,FP16,~/.cache/huggingface/hub/models--stanford-crfm--BioMedLM,HuggingFace cache snapshot hash
+BioGPT-Large,microsoft/BioGPT-Large,HuggingFace,c6a5136a91c5e3150d9f05ab9d33927a3210a22e,1.5B,FP16,~/.cache/huggingface/hub/models--microsoft--BioGPT-Large,HuggingFace cache snapshot hash
+BioGPT-Large-PubMedQA,microsoft/BioGPT-Large-PubMedQA,HuggingFace,39c04fb31dfc8094b0f04c7bb7973cf612606c0c,1.5B,FP16,~/.cache/huggingface/hub/models--microsoft--BioGPT-Large-PubMedQA,HuggingFace cache snapshot hash
+Gemma-3-27B,gemma3:27b,Ollama,a418f5838eaf,27.4B,Q4_K_M,~/.ollama/models,Ollama list / show manifest (round15 ollama_model_details.txt)
+GPT-OSS-120B,gpt-oss:120b,Ollama,a951a23b46a1,116.8B,MXFP4,~/.ollama/models,Ollama list / show manifest (round15 ollama_model_details.txt)
+Llama4-latest,llama4:latest,Ollama,bf31604e25c2,"108.6B (16 experts, ~17B active)",Q4_K_M,~/.ollama/models,Ollama list / show manifest (round15 ollama_model_details.txt)
+Llama-3.1-8B-Instruct,llama3.1:8b,Ollama,46e0c10c039e,8.0B,Q4_0,~/.ollama/models,Ollama list / show manifest (round4 ollama_list.txt)
+bge-base-en-v1.5,BAAI/bge-base-en-v1.5,HuggingFace (Dense Embedder),a5beb1e3e68b9ab74eb54cfd186867f64f240e1a,109M,FP32,~/.cache/huggingface/hub/models--BAAI--bge-base-en-v1.5,HuggingFace cache snapshot hash
+bge-reranker-base,BAAI/bge-reranker-base,HuggingFace (Cross-Encoder),2cfc18c9415c912f9d8155881c133215df768a70,278M,FP32,~/.cache/huggingface/hub/models--BAAI--bge-reranker-base,HuggingFace cache snapshot hash
+roberta-large,roberta-large,HuggingFace (BERTScore),722cf37b1afa9454edce342e7895e588b6ff1d59,355M,FP32,~/.cache/huggingface/hub/models--roberta-large,HuggingFace cache snapshot hash

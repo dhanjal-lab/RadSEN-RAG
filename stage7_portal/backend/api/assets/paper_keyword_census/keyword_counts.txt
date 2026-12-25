@@ -1,0 +1,25 @@
+### RERF Project Literature Census (Exclusive)
+Total Raw XMLs: 0
+Total Raw PDFs: 0
+Unique processed papers (Abstracts/Fulltext): 5432
+radiation: 1059
+atomic bomb: 359
+hiroshima: 253
+nagasaki: 201
+LSS: 127
+Life Span Study: 122
+ionizing: 213
+immunology: 278
+T-cell: 1448
+B-cell: 517
+NK cell: 892
+cytokine: 2580
+aging: 3278
+senescence: 3299
+immunosenescence: 2105
+thymus: 852
+telomere: 1012
+fibrosis: 592
+myeloma: 138
+mortality: 1689
+cancer: 2624

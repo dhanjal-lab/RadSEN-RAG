@@ -1,0 +1,22 @@
+# SOURCE: legacy/run_evaluation_closedbook_v2.py (get_judge_score) and provenance_scripts/round33/02_p1_2_rejudge_6615_rawtext.py
+# PURPOSE: LLM judge model, quantisation and decoding specifications of the scores in this repository
+
+1. MODEL AND SERVING
+Model: Qwen/Qwen2.5-7B-Instruct (Hugging Face Transformers)
+Quantisation: 4-bit NF4 (bitsandbytes). Final scores (data/evaluation/uniform/): compute dtype bfloat16, double quantisation (round-33 re-judge of all 6,615 answers).
+legacy/run_evaluation_closedbook_v2.py (closed-book and regenerated sets of the v18 sheet): compute dtype float16.
+(The 20 original zero-/few-shot sets of the v18 sheet were scored with bitsandbytes default 4-bit FP4 and float32 compute; see PROVENANCE.md.)
+
+2. DECODING
+Greedy (do_sample=False; temperature=0.01 is passed but unused), max_new_tokens=20, no repetition-penalty argument.
+
+3. PROMPT WRAPPER (ChatML, built as a string)
+<|im_start|>system
+Strict Evaluator.<|im_end|>
+<|im_start|>user
+{prompt}<|im_end|>
+<|im_start|>assistant
+
+4. SCORE EXTRACTION
+score = first number in the output, regex (\d+\.?\d*); no clamping; 1.0 if the output contains no number (also 1.0 for an empty answer).
+The four reference-based prompts (Correctness, Completeness, Alignment, Hallucination) are prompts/judge_correctness.txt, judge_completeness.txt, judge_alignment.txt and judge_hallucination.txt.

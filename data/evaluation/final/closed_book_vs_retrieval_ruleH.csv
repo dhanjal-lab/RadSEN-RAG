@@ -1,0 +1,5 @@
+Configuration,Total_Models,Closed_Book_GE_Both_Retrieval,Few_Shot_GT_Zero_Shot,Few_Minus_Zero_Mean_Change
+Reported,15,10,4,-0.22476190476190488
+NF4_RuleR,15,9,4,-0.17963718820861646
+NF4_RuleH,15,9,4,-0.17963718820861646
+FP4_RuleH,15,9,5,-0.16439909297052158

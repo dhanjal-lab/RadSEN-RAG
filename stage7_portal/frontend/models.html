@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Models Library - RISK-RAG</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Libre+Baskerville:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="static/css/style.css">
+    <link rel="icon" type="image/x-icon" href="static/img/favicon.ico">
+    <style>
+        .models-container { background: white; padding: 2.5rem; border-radius: 20px; border: 1px solid var(--border); box-shadow: var(--shadow-sm); }
+        .source-link { color: var(--accent); text-decoration: none; font-weight: 700; display: flex; align-items: center; gap: 8px; }
+        .source-link:hover { text-decoration: underline; }
+        .param-badge { background: var(--primary-light); color: var(--primary); padding: 4px 10px; border-radius: 6px; font-weight: 800; font-size: 0.75rem; }
+        .search-area { margin-bottom: 2rem; display: flex; gap: 1rem; }
+        .search-area input { flex: 1; padding: 14px 20px; border-radius: 12px; border: 1.5px solid var(--border); outline: none; font-size: 1rem; }
+        .ollama-badge { background: #222; color: white; padding: 2px 8px; border-radius: 4px; font-size: 0.65rem; font-weight: 900; margin-left: 8px; text-transform: uppercase; }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="brand-area">
+            <img src="static/img/IIITD_logo.png" alt="IIITD" class="brand-logo">
+            <div class="brand-text-wrapper">
+                <a href="index.html" class="brand-name">RISK-RAG</a>
+                <div class="brand-tagline">Knowledge Engine</div>
+            </div>
+        </div>
+        <nav>
+            <ul>
+                <li><a href="index.html">Home</a></li>
+                <li><a href="explorer.html">Assistant</a></li>
+                <li><a href="workflow.html">Workflow</a></li>
+                <li><a href="papers.html">Paper List</a></li>
+                <li><a href="retrieval.html">Retrieval</a></li>
+                <li><a href="models.html" class="active">Models</a></li>
+                <li><a href="benchmarks.html">Benchmarks</a></li>
+                <li><a href="datasets.html">Datasets</a></li>
+                <li><a href="contributors.html">Team</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main id="main-viewport">
+        <div class="container">
+            <div style="text-align: center; margin-bottom: 4rem;">
+                <h1 style="font-family: 'Libre Baskerville'; font-size: 2.8rem; margin-bottom: 1.5rem;">The AI Model Library</h1>
+                <p style="color: var(--text-muted); max-width: 800px; margin: 0 auto; font-size: 1.1rem; line-height: 1.8;">
+                    Detailed technical specifications of the Large Language Models (LLMs) and Embedding models utilized for research, retrieval, and benchmarking in the RISK-RAG project.
+                </p>
+            </div>
+
+            <div class="models-container">
+                <div class="search-area">
+                    <input type="text" id="model-search" placeholder="Search by Model Name or Type..." onkeyup="filterModels()">
+                </div>
+
+                <!-- QUANTIZATION TECHNICAL NOTE -->
+                <div style="background: #fdfdfd; padding: 2.5rem; border-radius: 20px; border: 1px solid var(--border); margin-bottom: 2rem; border-left: 5px solid var(--accent);">
+                    <h3 style="font-family: 'Libre Baskerville'; font-size: 1.4rem; margin-bottom: 1rem; color: var(--primary);">Technical Note: Model Quantisation</h3>
+                    <p style="color: var(--text-muted); font-size: 0.95rem; line-height: 1.7; margin-bottom: 1.5rem;">
+                        Hugging Face models were run in 4-bit quantisation or FP16, as listed in the table. For six models the retrieval-augmented runs used FP4 and the closed-book runs NF4. The Ollama-served models use their published builds (Q4_0 for Llama-3.1-8B, Q4_K_M for Gemma3-27B and Llama 4 Scout, MXFP4 for GPT-OSS-120B).
+                    </p>
+                    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 1.5rem;">
+                        <div>
+                            <h5 style="text-transform: uppercase; font-size: 0.75rem; letter-spacing: 1px; color: var(--accent); margin-bottom: 0.5rem;">Memory Efficiency</h5>
+                            <p style="font-size: 0.85rem; color: var(--text-muted);">4-bit weights need much less GPU memory than FP16; the effect of quantisation on answer quality was not measured.</p>
+                        </div>
+                        <div>
+                            <h5 style="text-transform: uppercase; font-size: 0.75rem; letter-spacing: 1px; color: var(--accent); margin-bottom: 0.5rem;">Evaluation Judge</h5>
+                            <p style="font-size: 0.85rem; color: var(--text-muted);">The Qwen2.5-7B-Instruct judge used for the reported scores ran in 4-bit NF4 with double quantisation.</p>
+                        </div>
+                        <div>
+                            <h5 style="text-transform: uppercase; font-size: 0.75rem; letter-spacing: 1px; color: var(--accent); margin-bottom: 0.5rem;">Compute Type</h5>
+                            <p style="font-size: 0.85rem; color: var(--text-muted);">Generation runs used float16 as the 4-bit compute type; the final judge scoring used bfloat16.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div style="overflow-x: auto;">
+                    <table class="display-table">
+                        <thead>
+                            <tr>
+                                <th>Model Architecture</th>
+                                <th>Parameters</th>
+                                <th>Quantisation</th>
+                                <th>Disk Size</th>
+                                <th>Domain</th>
+                                <th>Source</th>
+                            </tr>
+                        </thead>
+                        <tbody id="model-table-body">
+                            <!-- Injected by JS -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- FINAL PRODUCTION SELECTION CARD -->
+            <div style="margin-top: 4rem; background: var(--primary-light); padding: 3rem; border-radius: 24px; border: 2px solid var(--accent); display: flex; align-items: center; gap: 3rem; box-shadow: var(--shadow-md);">
+                <div style="background: white; width: 100px; height: 100px; border-radius: 20px; display: flex; align-items: center; justify-content: center; font-size: 3rem; color: var(--accent); flex-shrink: 0;">
+                    <i class="fa-solid fa-trophy"></i>
+                </div>
+                <div>
+                    <h2 style="font-family: 'Libre Baskerville'; font-size: 1.8rem; margin-bottom: 0.8rem; color: var(--primary);">Final Production Selection</h2>
+                    <p style="color: var(--text-main); font-weight: 600; font-size: 1.1rem; margin-bottom: 1rem;">Generator: Qwen2.5-7B-Instruct (Few-Shot)</p>
+                    <p style="color: var(--text-muted); font-size: 0.95rem; line-height: 1.6;">
+                        Qwen2.5-7B-Instruct (few-shot) was selected for production. On the overall score it ranked first among the 15 models in both retrieval-augmented conditions (few-shot 0.961 versus 0.923 for Gemma3-27B and 0.888 for Llama4; zero-shot 0.945), and it is the best of the 12 models with at most 8 billion parameters. Llama4, GPT-OSS-120B and Gemma3-27B obtained higher judge Correctness (few-shot Llama4 8.70 versus 8.18 for Qwen2.5-7B-Instruct). It was chosen for deployment also for its memory footprint (4.7 GB versus 17 GB).
+                    </p>
+                </div>
+            </div>
+        </div>
+
+        <footer>
+            <p class="footer-bold">Indraprastha Institute of Information Technology Delhi (IIITD) & Radiation Effects Research Foundation (RERF)</p>
+            <p>Evidence-Grounded Knowledge Engine | Developed by Prateek Paul (IIITD)</p>
+        </footer>
+    </main>
+
+    <script>
+        const MODELS = [
+            { name: "Qwen2.5-7B-Instruct", params: "7.6B", quant: "4-bit FP4 (RAG), NF4 (closed-book)", size: "—", domain: "General / Reasoning", source: "Qwen/Qwen2.5-7B-Instruct", type: "HF" },
+            { name: "GPT-OSS-120B", params: "116.8B", quant: "MXFP4", size: "—", domain: "General", source: "gpt-oss:120b", type: "Ollama" },
+            { name: "Llama-3.1-8B", params: "8.0B", quant: "Q4_0", size: "—", domain: "General / Stable", source: "llama3.1:8b", type: "Ollama" },
+            { name: "Llama-4-108B (Latest)", params: "108.6B total", quant: "Q4_K_M", size: "—", domain: "Next-Gen General", source: "llama4:latest", type: "Ollama" },
+            { name: "Gemma-3-27B", params: "27.4B", quant: "Q4_K_M", size: "—", domain: "General Reasoning", source: "gemma3:27b", type: "Ollama" },
+            { name: "Llama-3.2-3B-Instruct", params: "3.2B", quant: "4-bit FP4 (RAG), NF4 (closed-book)", size: "—", domain: "Lightweight Reasoning", source: "meta-llama/Llama-3.2-3B-Instruct", type: "HF" },
+            { name: "Mistral-7B-Instruct-v0.3", params: "7.2B", quant: "4-bit FP4 (RAG), NF4 (closed-book)", size: "—", domain: "General / Efficient", source: "mistralai/Mistral-7B-Instruct-v0.3", type: "HF" },
+            { name: "BioMistral-7B-DARE", params: "7.2B", quant: "4-bit FP4 (RAG), NF4 (closed-book)", size: "—", domain: "Bio-Medical", source: "BioMistral/BioMistral-7B-DARE", type: "HF" },
+            { name: "Bio-Medical-Llama-3-8B", params: "8.0B", quant: "4-bit NF4", size: "—", domain: "Bio-Medical", source: "ContactDoctor/Bio-Medical-Llama-3-8B", type: "HF" },
+            { name: "DeepSeek-LLM-7B-Chat", params: "6.9B", quant: "4-bit NF4", size: "—", domain: "General Reasoning", source: "deepseek-ai/deepseek-llm-7b-chat", type: "HF" },
+            { name: "DeepSeek-Coder-6.7B", params: "6.7B", quant: "4-bit FP4 (RAG), NF4 (closed-book)", size: "—", domain: "Coding / Logic", source: "deepseek-ai/deepseek-coder-6.7b-instruct", type: "HF" },
+            { name: "BioGPT-Large", params: "1.6B", quant: "FP16", size: "—", domain: "Bio-Medical (PubMed)", source: "microsoft/biogpt-large", type: "HF" },
+            { name: "BioGPT-Large-PubMedQA", params: "1.6B", quant: "FP16", size: "—", domain: "Bio-Medical (PubMedQA)", source: "microsoft/biogpt-pubmedqa-large", type: "HF" },
+            { name: "BioMedLM", params: "2.7B", quant: "FP16", size: "—", domain: "Bio-Medical", source: "stanford-crfm/BioMedLM", type: "HF" },
+            { name: "OpenBuddy-Llama3-8B", params: "8.0B", quant: "4-bit FP4 (RAG), NF4 (closed-book)", size: "—", domain: "Multilingual", source: "openbuddy/openbuddy-llama3-8b-v21.1-8k", type: "HF" },
+            { name: "BGE-Base-v1.5", params: "110M", quant: "FP32", size: "—", domain: "Retrieval (Embedding)", source: "BAAI/bge-base-en-v1.5", type: "HF" }
+        ];
+
+        function renderModels(data) {
+            const body = document.getElementById('model-table-body');
+            body.innerHTML = data.map(m => {
+                const isOllama = m.type === "Ollama";
+                const link = isOllama ? `https://ollama.com/library/${m.source}` : `https://huggingface.co/${m.source}`;
+                const icon = isOllama ? `<i class="fa-solid fa-box"></i>` : `<i class="fa-solid fa-link"></i>`;
+                const label = isOllama ? "Ollama Library" : "HuggingFace";
+
+                return `
+                <tr>
+                    <td style="font-weight:700; color:var(--primary);">
+                        ${m.name} ${isOllama ? '<span class="ollama-badge">Ollama</span>' : ''}
+                    </td>
+                    <td><span class="param-badge">${m.params}</span></td>
+                    <td><span class="param-badge">${m.quant}</span></td>
+                    <td>${m.size}</td>
+                    <td style="font-size:0.85rem; font-weight:600;">${m.domain}</td>
+                    <td>
+                        <a href="${link}" target="_blank" class="source-link">
+                            ${icon} ${label}
+                        </a>
+                    </td>
+                </tr>
+            `}).join('');
+        }
+
+        function filterModels() {
+            const q = document.getElementById('model-search').value.toLowerCase();
+            const filtered = MODELS.filter(m => 
+                m.name.toLowerCase().includes(q) || 
+                m.domain.toLowerCase().includes(q) ||
+                m.quant.toLowerCase().includes(q)
+            );
+            renderModels(filtered);
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            const sorted = [...MODELS].sort((a, b) => a.name.localeCompare(b.name));
+            renderModels(sorted);
+        });
+    </script>
+</body>
+</html>

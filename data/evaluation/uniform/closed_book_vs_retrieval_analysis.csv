@@ -1,0 +1,16 @@
+Model,CB_uniform,FS_uniform,ZS_uniform,CB_ge_both_uniform,FS_gt_ZS_uniform,FS_minus_ZS_uniform,CB_reported,FS_reported,ZS_reported,CB_ge_both_reported,FS_gt_ZS_reported,FS_minus_ZS_reported
+BioMistral_BioMistral-7B-DARE,7.3367,6.3639,6.6871,True,False,-0.3231,7.3367,5.1088,5.5714,True,False,-0.4626
+ContactDoctor_Bio-Medical-Llama-3-8B,4.568,6.7653,7.0476,False,False,-0.2823,4.585,6.7993,7.0986,False,False,-0.2993
+Qwen_Qwen2.5-7B-Instruct,8.6871,8.1837,7.9252,True,True,0.2585,8.7347,7.6565,7.4592,True,True,0.1973
+deepseek-ai_deepseek-coder-6.7b-instruct,1.0068,2.2143,2.5442,False,False,-0.3299,1.0068,2.1156,2.4864,False,False,-0.3707
+deepseek-ai_deepseek-llm-7b-chat,7.619,6.534,7.3129,True,False,-0.7789,7.6224,6.5272,7.3367,True,False,-0.8095
+gemma3_27b,7.2143,8.4354,8.5816,False,False,-0.1463,7.2585,8.0816,8.415,False,False,-0.3333
+gpt-oss_120b,8.085,8.4966,8.619,False,False,-0.1224,8.1395,8.1361,8.2823,False,False,-0.1463
+llama3.1_8b,8.5068,7.7381,7.6395,True,True,0.0986,8.5136,6.9762,6.9592,True,True,0.017
+llama4_latest,8.7721,8.6973,8.4558,True,True,0.2415,8.7857,8.4864,8.3401,True,True,0.1463
+meta-llama_Llama-3.2-3B-Instruct,8.2483,7.8163,7.6497,True,True,0.1667,8.2687,7.2959,7.1565,True,True,0.1395
+microsoft_BioGPT-Large-PubMedQA,5.6769,2.9422,3.7007,True,False,-0.7585,5.6565,2.9966,3.7211,True,False,-0.7245
+microsoft_BioGPT-Large,1.0068,2.6905,2.7925,False,False,-0.102,1.0068,2.6633,2.7585,False,False,-0.0952
+mistralai_Mistral-7B-Instruct-v0.3,7.966,6.5612,6.7007,True,False,-0.1395,7.9898,6.1054,6.3231,True,False,-0.2177
+openbuddy_openbuddy-llama3-8b-v21.1-8k,7.4864,7.0986,7.568,False,False,-0.4694,7.4762,6.2653,6.6633,True,False,-0.398
+stanford-crfm_BioMedLM,1.1837,1.1565,1.1639,True,False,-0.0075,1.1837,1.1565,1.1707,True,False,-0.0143

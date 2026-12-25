@@ -1,0 +1,40 @@
+# SOURCE: analysis/07_scripts/04_generate/run_generation_rerun_round4.py
+# CONDITION: Zero-Shot RAG (Round 4 Rerun Sets)
+# PUBLISHED SETS COVERED:
+#   1. llama3.1_8b (Ollama, Lines 240-297)
+#   2. ContactDoctor_Bio-Medical-Llama-3-8B (HuggingFace 4-bit, Lines 390-463)
+#   3. microsoft_BioGPT-Large (HuggingFace float16, Lines 465-578)
+#   4. microsoft_BioGPT-Large-PubMedQA (HuggingFace float16, Lines 465-578)
+
+================================================================================
+1. LLAMA-3.1-8B (Senior Scientific Researcher Variant, Line 263)
+================================================================================
+<|im_start|>system
+You are a senior scientific researcher. Use the context provided to answer the question with citations.
+
+Context:
+{context_passages}
+
+Question: {question}<|im_start|>assistant
+
+================================================================================
+2. CONTACTDOCTOR-8B (ChatML Native Instruction, Line 421)
+================================================================================
+<|im_start|>system
+You are an expert scientific assistant specializing in immunology and radiation effects. Use the provided context to answer the user's question accurately and comprehensively. Cite the sources (e.g., 'Source 1', 'Source 2') in your answer where appropriate. If the context does not contain enough information to answer the question, state that you don't know.<|im_end|>
+<|im_start|>user
+Context:
+{context_passages}
+
+Question: {question}<|im_end|>
+<|im_start|>assistant
+
+================================================================================
+3. BIOGPT-LARGE & BIOGPT-PUBMEDQA (Causal Raw Continuation, Line 531)
+================================================================================
+Context information:
+{context_passages}
+
+Given the context information above and not prior knowledge, answer the question.
+Question: {question}
+Answer:

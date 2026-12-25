@@ -1,0 +1,4 @@
+configuration,faithfulness_exact_matches,faithfulness_match_pct,relevance_exact_matches,relevance_match_pct
+Round 33 Reconstructed Context (NF4),68,22.666666666666664,68,22.666666666666664
+"Stored Context (NF4, Config A)",76,25.333333333333336,73,24.333333333333336
+"Stored Context (FP4, Config B)",142,47.333333333333336,191,63.66666666666667

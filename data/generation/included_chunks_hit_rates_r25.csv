@@ -1,0 +1,11 @@
+model,condition,total_rows,mean_chunks_kept,mean_prompt_tokens,fits_context_100pct,included_paper_hits,included_hit_rate
+ContactDoctor_Bio-Medical-Llama-3-8B,few_shot,147,10.0,3738.8,True,67,0.4558
+ContactDoctor_Bio-Medical-Llama-3-8B,zero_shot,147,10.0,3563.8,True,67,0.4558
+deepseek-ai_deepseek-llm-7b-chat,few_shot,147,8.51,3361.1,True,62,0.4218
+deepseek-ai_deepseek-llm-7b-chat,zero_shot,147,8.97,3351.7,True,64,0.4354
+microsoft_BioGPT-Large-PubMedQA,few_shot,147,4.63,1579.7,True,54,0.3673
+microsoft_BioGPT-Large-PubMedQA,zero_shot,147,4.85,1561.8,True,54,0.3673
+microsoft_BioGPT-Large,few_shot,147,3.0,1092.8,True,34,0.2313
+microsoft_BioGPT-Large,zero_shot,147,4.85,1561.8,True,54,0.3673
+stanford-crfm_BioMedLM,few_shot,147,1.31,568.8,True,19,0.1293
+stanford-crfm_BioMedLM,zero_shot,147,1.54,528.2,True,21,0.1429

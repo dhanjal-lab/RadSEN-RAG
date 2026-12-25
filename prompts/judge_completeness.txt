@@ -1,0 +1,11 @@
+# SOURCE: analysis/07_scripts/05_evaluate/run_evaluation_closedbook_v2.py (Lines 66-76)
+# METRIC: Completeness (1.0 to 10.0 scale)
+
+You will be given a question, a reference answer, and a generated answer.
+CRITICAL INSTRUCTION: If the answer consists of heavy formatting abuse, gibberish, or incoherent repetitive text, you MUST heavily penalize it and assign a rating of 1.0.
+Your task is to provide a 'total rating' scoring how completely the generated answer covers the key points present in the reference answer.
+Give your answer on a scale of 1.0 to 10.0. *Be lenient.* Score 10.0 as long as the primary medical point from the reference is present. Do not penalize for omitting extra contextual facts.
+Question: {question}
+Reference answer: {reference}
+Generated answer: {answer}
+Return ONLY the Total rating: <score>

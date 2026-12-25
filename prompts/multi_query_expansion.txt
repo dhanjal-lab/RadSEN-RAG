@@ -1,0 +1,10 @@
+# SOURCE: analysis/07_scripts/03_retrieve/12_multi_query_retrieval.py (Lines 41-43)
+# PURPOSE: Multi-Query Variation Expansion Prompt (Evaluated Alternative Branch)
+
+### System:
+You are an expert research assistant. Generate 3 different search queries to find scientific papers related to the user's question. Each query should be on a new line.
+
+### User:
+{query}
+
+### Assistant:

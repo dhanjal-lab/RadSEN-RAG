@@ -1,0 +1,313 @@
+models:
+  Qwen2.5-7B-Instruct:
+    identifier: Qwen/Qwen2.5-7B-Instruct
+    engine: huggingface
+    quantization: "4-bit FP4 (zero-/few-shot); NF4 (closed-book)"
+    chat_template: native_apply_chat_template
+    closed_book:
+      temperature: 0.1
+      max_tokens: 512
+      top_k: 0
+      alpha: null
+    zero_shot:
+      temperature: 0.1
+      max_tokens: 512
+      alpha: 0.5
+      top_k: 10
+    few_shot:
+      temperature: 0.1
+      max_tokens: 512
+      alpha: 0.5
+      top_k: 10
+  GPT-OSS-120B:
+    identifier: gpt-oss:120b
+    engine: ollama
+    quantization: MXFP4
+    chat_template: chatml
+    closed_book:
+      temperature: 0.1
+      max_tokens: 512
+      num_ctx: 8192
+      top_k: 0
+      alpha: null
+    zero_shot:
+      temperature: 0.1
+      max_tokens: 512
+      num_ctx: 8192
+      alpha: 0.2
+      top_k: 10
+    few_shot:
+      temperature: 0.1
+      max_tokens: 512
+      num_ctx: 8192
+      alpha: 0.2
+      top_k: 10
+  Llama-3.1-8B-Instruct:
+    identifier: llama3.1:8b
+    engine: ollama
+    quantization: Q4_0
+    chat_template: chatml
+    closed_book:
+      temperature: 0.2
+      max_tokens: 512
+      num_ctx: 8192
+      top_k: 0
+      alpha: null
+    zero_shot:
+      temperature: 0.1
+      max_tokens: 512
+      num_ctx: 8192
+      alpha: 0.2
+      top_k: 10
+    few_shot:
+      temperature: 0.1
+      max_tokens: 512
+      num_ctx: 8192
+      alpha: 0.2
+      top_k: 10
+  Llama-4-Latest:
+    identifier: llama4:latest
+    engine: ollama
+    quantization: Q4_K_M
+    chat_template: chatml
+    closed_book:
+      temperature: 0.1
+      max_tokens: 512
+      num_ctx: 8192
+      top_k: 0
+      alpha: null
+    zero_shot:
+      temperature: 0.1
+      max_tokens: 512
+      num_ctx: 8192
+      alpha: 0.2
+      top_k: 10
+    few_shot:
+      temperature: 0.1
+      max_tokens: 512
+      num_ctx: 8192
+      alpha: 0.2
+      top_k: 10
+  Gemma3-27B:
+    identifier: gemma3:27b
+    engine: ollama
+    quantization: Q4_K_M
+    chat_template: chatml
+    closed_book:
+      temperature: 0.1
+      max_tokens: 512
+      num_ctx: 8192
+      top_k: 0
+      alpha: null
+    zero_shot:
+      temperature: 0.1
+      max_tokens: 512
+      num_ctx: 8192
+      alpha: 0.2
+      top_k: 10
+    few_shot:
+      temperature: 0.1
+      max_tokens: 512
+      num_ctx: 8192
+      alpha: 0.2
+      top_k: 10
+  Mistral-7B-Instruct-v0.3:
+    identifier: mistralai/Mistral-7B-Instruct-v0.3
+    engine: huggingface
+    quantization: "4-bit FP4 (zero-/few-shot); NF4 (closed-book)"
+    chat_template: native_apply_chat_template
+    closed_book:
+      temperature: 0.1
+      max_tokens: 512
+      top_k: 0
+      alpha: null
+    zero_shot:
+      temperature: 0.1
+      max_tokens: 512
+      alpha: 0.5
+      top_k: 10
+    few_shot:
+      temperature: 0.1
+      max_tokens: 512
+      alpha: 0.5
+      top_k: 10
+  BioMistral-7B-DARE:
+    identifier: BioMistral/BioMistral-7B-DARE
+    engine: huggingface
+    quantization: "4-bit FP4 (zero-/few-shot); NF4 (closed-book)"
+    chat_template: mistral_inst_bracket
+    closed_book:
+      temperature: 0.1
+      max_tokens: 512
+      top_k: 0
+      alpha: null
+    zero_shot:
+      temperature: 0.1
+      max_tokens: 512
+      alpha: 0.5
+      top_k: 10
+    few_shot:
+      temperature: 0.1
+      max_tokens: 512
+      alpha: 0.5
+      top_k: 10
+  Bio-Medical-Llama-3-8B:
+    identifier: ContactDoctor/Bio-Medical-Llama-3-8B
+    engine: huggingface
+    quantization: 4-bit NF4
+    chat_template: native_apply_chat_template
+    closed_book:
+      temperature: 0.1
+      max_tokens: 512
+      top_k: 0
+      alpha: null
+    zero_shot:
+      temperature: 0.1
+      max_tokens: 512
+      alpha: 0.2
+      top_k: 10
+    few_shot:
+      temperature: 0.1
+      max_tokens: 512
+      alpha: 0.2
+      top_k: 10
+  DeepSeek-LLM-7B-Chat:
+    identifier: deepseek-ai/deepseek-llm-7b-chat
+    engine: huggingface
+    quantization: 4-bit NF4
+    chat_template: native_apply_chat_template
+    closed_book:
+      temperature: 0.1
+      max_tokens: 512
+      top_k: 0
+      alpha: null
+    zero_shot:
+      temperature: 0.1
+      max_tokens: 512
+      alpha: 0.5
+      top_k: 10
+    few_shot:
+      temperature: 0.1
+      max_tokens: 512
+      alpha: 0.5
+      top_k: 10
+  DeepSeek-Coder-6.7B:
+    identifier: deepseek-ai/deepseek-coder-6.7b-instruct
+    engine: huggingface
+    quantization: "4-bit FP4 (zero-/few-shot); NF4 (closed-book)"
+    chat_template: native_apply_chat_template
+    closed_book:
+      temperature: 0.1
+      max_tokens: 512
+      top_k: 0
+      alpha: null
+    zero_shot:
+      temperature: 0.1
+      max_tokens: 512
+      alpha: 0.5
+      top_k: 10
+    few_shot:
+      temperature: 0.1
+      max_tokens: 512
+      alpha: 0.5
+      top_k: 10
+  BioGPT-Large:
+    identifier: microsoft/biogpt-large
+    engine: huggingface
+    quantization: float16
+    chat_template: causal_prompt_continuation
+    closed_book:
+      temperature: 0.2
+      max_tokens: 400
+      top_k: 0
+      alpha: null
+    zero_shot:
+      temperature: 0.2
+      max_tokens: 300
+      alpha: 0.2
+      top_k: 10
+    few_shot:
+      temperature: 0.1
+      max_tokens: 300
+      alpha: 0.5
+      top_k: 3
+  BioGPT-Large-PubMedQA:
+    identifier: microsoft/biogpt-pubmedqa-large
+    engine: huggingface
+    quantization: float16
+    chat_template: causal_prompt_continuation
+    closed_book:
+      temperature: 0.2
+      max_tokens: 400
+      top_k: 0
+      alpha: null
+    zero_shot:
+      temperature: 0.2
+      max_tokens: 300
+      alpha: 0.2
+      top_k: 10
+    few_shot:
+      temperature: 0.1
+      max_tokens: 300
+      alpha: 0.2
+      top_k: 10
+  BioMedLM:
+    identifier: stanford-crfm/BioMedLM
+    engine: huggingface
+    quantization: float16
+    chat_template: causal_prompt_continuation
+    closed_book:
+      temperature: 0.2
+      max_tokens: 400
+      top_k: 0
+      alpha: null
+    zero_shot:
+      temperature: 0.2
+      max_tokens: 300
+      alpha: 0.5
+      top_k: 3
+    few_shot:
+      temperature: 0.1
+      max_tokens: 300
+      alpha: 0.5
+      top_k: 3
+  OpenBuddy-Llama3-8B:
+    identifier: openbuddy/openbuddy-llama3-8b-v21.1-8k
+    engine: huggingface
+    quantization: "4-bit FP4 (zero-/few-shot); NF4 (closed-book)"
+    chat_template: native_apply_chat_template
+    closed_book:
+      temperature: 0.1
+      max_tokens: 512
+      top_k: 0
+      alpha: null
+    zero_shot:
+      temperature: 0.1
+      max_tokens: 512
+      alpha: 0.5
+      top_k: 10
+    few_shot:
+      temperature: 0.1
+      max_tokens: 512
+      alpha: 0.5
+      top_k: 10
+  Llama-3.2-3B-Instruct:
+    identifier: meta-llama/Llama-3.2-3B-Instruct
+    engine: huggingface
+    quantization: "4-bit FP4 (zero-/few-shot); NF4 (closed-book)"
+    chat_template: native_apply_chat_template
+    closed_book:
+      temperature: 0.1
+      max_tokens: 512
+      top_k: 0
+      alpha: null
+    zero_shot:
+      temperature: 0.1
+      max_tokens: 512
+      alpha: 0.5
+      top_k: 10
+    few_shot:
+      temperature: 0.1
+      max_tokens: 512
+      alpha: 0.5
+      top_k: 10

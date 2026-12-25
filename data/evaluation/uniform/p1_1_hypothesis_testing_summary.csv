@@ -1,0 +1,9 @@
+Hypothesis,Total_Answers,Total_Calls,Correctness_Exact_Pct,Completeness_Exact_Pct,Hallucination_Exact_Pct,Overall_Exact_Match_Pct,Runtime_Sec
+H0_raw,60,180,63.33,36.67,38.33,46.11,130.2
+H1_gen_clean,60,180,56.67,33.33,36.67,42.22,127.51
+H2_both_clean,60,180,46.67,33.33,26.67,35.56,121.81
+H3_citations_only,60,180,56.67,33.33,36.67,42.22,126.21
+H4_truncated,60,180,61.67,36.67,38.33,45.56,127.2
+H5_golden_clean_only,60,180,53.33,31.67,33.33,39.44,125.07
+H6_strip_headers,60,180,63.33,36.67,38.33,46.11,128.22
+H7_clean_and_strip_headers,60,180,46.67,33.33,26.67,35.56,121.73

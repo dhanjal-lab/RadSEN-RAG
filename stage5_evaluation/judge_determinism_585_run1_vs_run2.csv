@@ -1,0 +1,4 @@
+Metric,N,Exact_Match_Count,Exact_Match_Pct,MAD_Run1_vs_Run2,Spearman_Run1_vs_Run2
+Correctness,585,516,88.21,0.1316,0.99
+Completeness,585,518,88.55,0.1179,0.9911
+Hallucination,585,519,88.72,0.1179,0.9902

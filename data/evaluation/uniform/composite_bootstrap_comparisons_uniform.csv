@@ -1,0 +1,5 @@
+condition,comparison,uniform_diff,uniform_95ci,uniform_se,reported_diff,reported_95ci
+few_shot,Qwen2.5-7B minus Gemma3-27B,0.0506,"[0.023, 0.080]",0.0145,0.0008,"[-0.030, 0.033]"
+few_shot,Qwen2.5-7B minus Llama4,0.035,"[0.007, 0.062]",0.0148,-0.0034,"[-0.036, 0.028]"
+zero_shot,Qwen2.5-7B minus Gemma3-27B,0.0378,"[0.010, 0.065]",0.0143,-0.0384,"[-0.073, -0.005]"
+zero_shot,Qwen2.5-7B minus Llama4,0.0071,"[-0.023, 0.038]",0.0153,-0.0386,"[-0.075, -0.006]"

@@ -1,0 +1,4 @@
+Corpus_Index,Chunk_File_Path,Chunk_File_MD5,Total_Chunks,Total_Documents,Mean_Chars_Per_Chunk,Median_Chars_Per_Chunk,Min_Chars,Max_Chars,Evidence_Provenance
+"2,000-character Index (Production)",analysis/01_data/processed/chunks/all_chunks.parquet,d2fae92d888d4a5e0a3446eaed577a92,94047,5432,1340.37,1509.0,2,2000,"Production corpus (5,432 documents, chunk size 2000, overlap 200)"
+500-character Index (Comparative),documentation/pull/round17/indices/chunks_500char.parquet,70357cc24b77e9cb5f9b3ef3a8d9853f,358563,5432,346.62,384.0,1,500,"Identical 5,432 documents chunked at 500 chars, overlap 50"
+Earlier Corpus (Legacy Round 1),analysis/02_retrieval/pubmedbert/faiss_index.bin,2f0cd39ef8788fc032fee483a125577b,354244,4657,346.0,422.0,0,500,"FAISS index dated 2026-01-21, ntotal=354244, config: analysis/06_configs/02_retrieval_config.yaml"

@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contributors - RISK-RAG</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Libre+Baskerville:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="static/css/style.css">
+    <style>
+        .contributors-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 2.5rem; margin-top: 3rem; }
+        .contributor-card { background: white; padding: 2.5rem; border-radius: 16px; border: 1px solid var(--border); box-shadow: var(--shadow-sm); text-align: center; transition: 0.3s; }
+        .contributor-card:hover { transform: translateY(-10px); box-shadow: var(--shadow-md); border-color: var(--primary); }
+        .role-badge { display: inline-block; padding: 6px 12px; border-radius: 30px; background: var(--primary-light); color: var(--primary); font-size: 0.75rem; font-weight: 800; text-transform: uppercase; margin-bottom: 1.5rem; letter-spacing: 1px; }
+        .contributor-name { font-size: 1.4rem; font-weight: 700; margin-bottom: 0.5rem; color: var(--text-main); }
+        .affiliation { font-size: 0.9rem; color: var(--text-muted); font-weight: 600; }
+        .org-logo { height: 50px; margin-bottom: 1rem; opacity: 0.8; }
+    </style>
+<link rel="icon" type="image/x-icon" href="static/img/favicon.ico">
+</head>
+<body>
+
+    <header>
+        <div class="brand-area">
+            <img src="static/img/IIITD_logo.png" alt="IIITD" class="brand-logo">
+            <div class="brand-text-wrapper">
+                <a href="index.html" class="brand-name">RISK-RAG</a>
+                <div class="brand-tagline">Knowledge Engine</div>
+            </div>
+        </div>
+        <nav>
+            <ul>
+                <li><a href="index.html">Home</a></li>
+                <li><a href="explorer.html">Assistant</a></li>
+                <li><a href="workflow.html">Workflow</a></li>
+                <li><a href="papers.html">Paper List</a></li>
+                <li><a href="retrieval.html">Retrieval</a></li>
+                <li><a href="models.html">Models</a></li>
+                <li><a href="benchmarks.html">Benchmarks</a></li>
+                <li><a href="datasets.html">Datasets</a></li>
+                <li><a href="contributors.html" class="active">Team</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main id="main-viewport">
+        <div class="container">
+            <div style="text-align: center; max-width: 800px; margin: 0 auto 4rem;">
+                <h1 style="margin-bottom: 1.5rem; font-family: 'Libre Baskerville';">Project Contributors</h1>
+                <p style="color: var(--text-muted); font-size: 1.1rem; line-height: 1.8;">
+                    This project is a collaborative effort between the <strong>Indraprastha Institute of Information Technology Delhi (IIITD)</strong> and the 
+                    <strong>Radiation Effects Research Foundation (RERF)</strong>, combining expertise in Bioinformatics and Computational Immunology.
+                </p>
+            </div>
+
+            <div class="contributors-grid">
+                <!-- Project Guide -->
+                <div class="contributor-card">
+                    <div class="role-badge">Project Guide</div>
+                    <div class="contributor-name">Dr. Jaspreet Kaur Dhanjal</div>
+                    <div class="affiliation">Indraprastha Institute of Information Technology Delhi (IIITD)</div>
+                    <a href="https://dhanjal-lab.iiitd.edu.in/" target="_blank" style="display:inline-block; margin-top:10px; font-size: 0.85rem; color: var(--primary); text-decoration:none; font-weight:600;"><i class="fa-solid fa-flask" style="margin-right: 5px;"></i> Lab Website</a>
+                </div>
+
+                <!-- Co-Guide -->
+                <div class="contributor-card">
+                    <div class="role-badge">Project Co-Guide</div>
+                    <div class="contributor-name">Dr. Rajkumar S. Kalra</div>
+                    <div class="affiliation">Research Scientist, Department of Molecular Biosciences<br>Radiation Effects Research Foundation (RERF)</div>
+                    <a href="https://www.rerf.or.jp/en/" target="_blank" style="display:inline-block; margin-top:10px; font-size: 0.85rem; color: var(--primary); text-decoration:none; font-weight:600;"><i class="fa-solid fa-globe" style="margin-right: 5px;"></i> RERF Website</a>
+                </div>
+
+                <!-- Project Lead -->
+                <div class="contributor-card">
+                    <div class="role-badge">Project Lead</div>
+                    <div class="contributor-name">Prateek Paul</div>
+                    <div class="affiliation">PhD Scholar<br>Indraprastha Institute of Information Technology Delhi (IIITD)</div>
+                </div>
+            </div>
+
+            <div style="margin-top: 6rem; padding: 3rem; background: var(--primary-light); border-radius: 16px; text-align: center; border: 1px solid rgba(13,71,161,0.1);">
+                <img src="static/img/IIITD_logo.png" alt="IIITD" style="height: 60px; margin-bottom: 1.5rem; opacity: 0.9;">
+                <h3 style="margin-bottom: 1rem;">Institutional Collaboration</h3>
+                <p style="color: var(--text-main); font-weight: 600; max-width: 700px; margin: 0 auto;">
+                    Jointly supported by IIITD's Department of Computational Biology and the RERF Department of Molecular Biosciences.
+                </p>
+            </div>
+        </div>
+
+        <footer>
+            <p class="footer-bold">Indraprastha Institute of Information Technology Delhi (IIITD) & Radiation Effects Research Foundation (RERF)</p>
+            <p>Evidence-Grounded Knowledge Engine | Developed by Prateek Paul (IIITD)</p>
+        </footer>
+    </main>
+
+</body>
+</html>

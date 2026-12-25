@@ -1,0 +1,11 @@
+metric,production,rebuilt,match
+total_chunks,94047,94047.0,True
+bm25_vocab_size,147189,147189.0,True
+bm25_vocab_overlap_pct,100.0,100.0,True
+bm25_k1,1.5,1.5,True
+bm25_b,0.75,0.75,True
+bm25_rebuild_time_sec,NA,12.07,True
+bge_vector_cosine_min,1.0,1.0,True
+bge_vector_cosine_mean,1.0,1.0,True
+bge_vector_cosine_max,1.0,1.0,True
+bge_vector_pct_ge_0.999,100.0,100.0,True

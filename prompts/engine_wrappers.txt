@@ -1,0 +1,42 @@
+# SOURCE: analysis/07_scripts/04_generate/run_generation_closedbook_v2.py (Lines 112-140)
+# and analysis/07_scripts/04_generate/11_generate_ollama_hf_mixed.py (Lines 80-120)
+# PURPOSE: Per-Engine Prompt Formatting & Chat Template Wrappers
+
+================================================================================
+1. HUGGINGFACE INSTRUCT MODELS (NATIVE CHAT TEMPLATE VIA TOKENIZER)
+================================================================================
+# Executed via AutoTokenizer.apply_chat_template():
+messages = [
+    {"role": "system", "content": system_prompt}, # when supported
+    {"role": "user", "content": user_prompt}
+]
+formatted_prompt = tokenizer.apply_chat_template(
+    messages,
+    tokenize=False,
+    add_generation_prompt=True
+)
+
+================================================================================
+2. OLLAMA INFERENCE API (CHATML WRAPPER & REST PAYLOAD)
+================================================================================
+# Raw ChatML Structure:
+<|im_start|>system
+{system_prompt}<|im_end|>
+<|im_start|>user
+{user_prompt}<|im_end|>
+<|im_start|>assistant
+
+# REST Endpoint: POST http://localhost:11434/api/chat
+payload = {
+    "model": "{ollama_model_tag}",
+    "messages": [
+        {"role": "system", "content": system_prompt},
+        {"role": "user", "content": user_prompt}
+    ],
+    "stream": False,
+    "options": {
+        "temperature": 0.1,      # Matching RAG temperature
+        "num_predict": 512,      # Equivalent to max_new_tokens
+        "num_ctx": 8192          # Standard context window
+    }
+}
