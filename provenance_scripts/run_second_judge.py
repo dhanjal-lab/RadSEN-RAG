@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-RISK-RAG: Stage 6 Analysis - Round 19 Second Judge Evaluation
+RadSEN-RAG: Stage 6 Analysis - Round 19 Second Judge Evaluation
 =============================================================
 Implementation of Section 2 of documentation/server_doubts19.md:
 1. Model: phi4:latest (Microsoft Phi-4, 14.7B, Q4_K_M) via local Ollama API.
@@ -28,7 +28,7 @@ import numpy as np
 import pandas as pd
 
 # Paths
-WORKSPACE_DIR = os.environ.get("RISKRAG_ROOT", os.getcwd())   # repository / working-directory root
+WORKSPACE_DIR = os.environ.get("RADSENRAG_ROOT", os.getcwd())   # repository / working-directory root
 INPUT_CSV = os.path.join(WORKSPACE_DIR, "release/RISK-RAG/data/evaluation/master_qa_pairs_reported_metrics.csv")
 OUT_DIR = os.path.join(WORKSPACE_DIR, "documentation/pull/round19")
 TABLES_DIR = os.path.join(OUT_DIR, "tables")
@@ -203,7 +203,7 @@ def paired_bootstrap_diff(a, b, n_resamples=1000, seed=2026):
 
 
 def main():
-    parser = argparse.ArgumentParser(description="RISK-RAG Round 19 Second Judge")
+    parser = argparse.ArgumentParser(description="RadSEN-RAG Round 19 Second Judge")
     parser.add_argument("--limit", type=int, default=None, help="Limit number of answers to judge (for testing)")
     parser.add_argument("--model", type=str, default="phi4:latest", help="Ollama model name")
     args = parser.parse_args()
@@ -214,7 +214,7 @@ def main():
     sys.stdout = TeeLogger(LOG_FILE)
 
     print("=" * 80)
-    print("RISK-RAG ROUND 19: SECOND JUDGE EVALUATION")
+    print("RadSEN-RAG ROUND 19: SECOND JUDGE EVALUATION")
     print(f"Second Judge Model: {JUDGE_MODEL}")
     print(f"Input Master Sheet: {INPUT_CSV}")
     print(f"Target Models: {TARGET_MODELS}")

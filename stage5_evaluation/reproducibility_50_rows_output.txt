@@ -1,7 +1,7 @@
 ================================================================================
 ROUND 23: REPRODUCIBILITY CHECK ON 50 UNTOUCHED ROWS
 ================================================================================
-Loading chunk index from <RISKRAG_ROOT>/analysis/01_data/processed/chunks/all_chunks.parquet...
+Loading chunk index from <RADSENRAG_ROOT>/analysis/01_data/processed/chunks/all_chunks.parquet...
 Loaded 94047 chunks.
 Total untouched candidate population: 2940 rows (expected 2,940).
 Sampled 50 rows with seed 2026.
@@ -23,7 +23,7 @@ Evaluating 50 sampled rows:
   Processed 40/50 rows... (Faith exact: 27/40, Rel exact: 31/40)
   Processed 50/50 rows... (Faith exact: 34/50, Rel exact: 41/50)
 
-Saved detailed sample results -> <RISKRAG_ROOT>/documentation/pull/round23/tables/reproducibility_50_rows.csv
+Saved detailed sample results -> <RADSENRAG_ROOT>/documentation/pull/round23/tables/reproducibility_50_rows.csv
 
 ================================================================================
 REPRODUCIBILITY CHECK SUMMARY (50 UNTOUCHED ROWS)

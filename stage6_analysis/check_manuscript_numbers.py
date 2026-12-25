@@ -17,7 +17,7 @@ import sys
 import numpy as np
 import pandas as pd
 
-ROOT = os.environ.get("RISKRAG_ROOT", ".")
+ROOT = os.environ.get("RADSENRAG_ROOT", ".")
 P = lambda *a: os.path.join(ROOT, *a)
 sheet = pd.read_csv(P("data/evaluation/final/master_qa_pairs_final_6615.csv"))
 hits = pd.concat([pd.read_csv(f) for f in [P("data/retrieval/measured_hits/retrieval_hits_per_question.csv"),

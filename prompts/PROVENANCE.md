@@ -1,13 +1,13 @@
-# RISK-RAG: Prompt & Generation Provenance Documentation
+# RadSEN-RAG: Prompt & Generation Provenance Documentation
 
 ## 1. Overview & Purpose
-This document provides complete provenance and reproducibility tracking for all 45 evaluated model-condition sets, prompt templates, and evaluation judge prompts in the **RISK-RAG** benchmark release.
+This document provides complete provenance and reproducibility tracking for all 45 evaluated model-condition sets, prompt templates, and evaluation judge prompts in the **RadSEN-RAG** benchmark release.
 
 ---
 
 ## 2. Provenance of the 30 Retrieval-Augmented Generation Sets
 
-The RISK-RAG benchmark evaluates 15 language models across 3 experimental conditions (Closed-Book, Zero-Shot RAG, Few-Shot RAG), yielding 45 total evaluation sets (6,615 question-answer pairs).
+The RadSEN-RAG benchmark evaluates 15 language models across 3 experimental conditions (Closed-Book, Zero-Shot RAG, Few-Shot RAG), yielding 45 total evaluation sets (6,615 question-answer pairs).
 
 For the 30 retrieval-augmented sets (15 models $\times$ 2 conditions: `zero_shot` and `few_shot`), the provenance divides into two distinct subsets:
 

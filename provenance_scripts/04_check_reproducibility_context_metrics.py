@@ -17,7 +17,7 @@ from transformers import AutoTokenizer, AutoModelForCausalLM, BitsAndBytesConfig
 os.environ["HF_HUB_OFFLINE"] = "1"
 os.environ["TRANSFORMERS_OFFLINE"] = "1"
 
-BASE_DIR = os.environ.get("RISKRAG_ROOT", os.getcwd())   # repository / working-directory root
+BASE_DIR = os.environ.get("RADSENRAG_ROOT", os.getcwd())   # repository / working-directory root
 JUDGE_MODEL = "Qwen/Qwen2.5-7B-Instruct"
 
 UNTOUCHED_10_MODELS = [

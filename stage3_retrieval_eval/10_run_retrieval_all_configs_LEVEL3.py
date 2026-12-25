@@ -1,7 +1,7 @@
 # LEVEL 3 / PROVENANCE ONLY. This is the script the authors ran (unchanged except paths)
 # to produce data/retrieval/measured_hits/retrieval_hits_per_question.csv.
 # It needs the unshipped corpus-derived indices (all_chunks.parquet, BM25 pickle, FAISS index,
-# and the 500-character index) under RISKRAG_WORKSPACE, and a GPU/CPU for BGE-base.
+# and the 500-character index) under RADSENRAG_WORKSPACE, and a GPU/CPU for BGE-base.
 # Its multi-query and cross-encoder sections only print historical numbers; they do NOT rerun them.
 # Level-1 users should run 01_recall_ci_from_hits.py instead.
 #!/usr/bin/env python3
@@ -43,7 +43,7 @@ import torch
 from transformers import AutoTokenizer, AutoModel
 
 # Directories
-BASE_DIR = os.environ.get("RISKRAG_WORKSPACE", ".")  # authors workspace root; see header
+BASE_DIR = os.environ.get("RADSENRAG_WORKSPACE", ".")  # authors workspace root; see header
 OUT_DIR = os.path.join(BASE_DIR, "documentation/pull/round28")
 TABLES_DIR = os.path.join(OUT_DIR, "tables")
 CMD_OUT_DIR = os.path.join(OUT_DIR, "command_outputs")
@@ -122,7 +122,7 @@ def run_single_bootstrap(vec, n_resamples=1000, seed=2026):
 def main():
     t_start_total = time.time()
     print("=" * 100)
-    print("RISK-RAG: Stage 3 Retrieval - Section 1 Real Retrieval Hits & Evaluation Pipeline")
+    print("RadSEN-RAG: Stage 3 Retrieval - Section 1 Real Retrieval Hits & Evaluation Pipeline")
     print("=" * 100)
     print(f"Start Time: {time.strftime('%Y-%m-%d %H:%M:%S')}")
     print(f"Target Questions: 147")

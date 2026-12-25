@@ -102,7 +102,7 @@ def compute_condition_stats(df_sub: pd.DataFrame, pattern: re.Pattern):
 def main():
     args = parse_args()
     print("=" * 80)
-    print("RISK-RAG: Stage 6 Analysis - Dynamic Attribution & Citation Fidelity Analysis")
+    print("RadSEN-RAG: Stage 6 Analysis - Dynamic Attribution & Citation Fidelity Analysis")
     print("Strict Zero-Hardcoding Enforcement (Rule 6)")
     print("=" * 80)
 

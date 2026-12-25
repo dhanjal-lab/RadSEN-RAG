@@ -1,6 +1,6 @@
 # Historical / Legacy Generation & Evaluation Scripts
 
-This directory preserves the original generation and evaluation scripts that produced the historical benchmark answer sets in the RISK-RAG project.
+This directory preserves the original generation and evaluation scripts that produced the historical benchmark answer sets in the RadSEN-RAG project.
 
 ## Provenance & Overview
 

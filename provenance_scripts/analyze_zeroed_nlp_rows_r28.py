@@ -42,7 +42,7 @@ from nltk.translate.meteor_score import meteor_score
 from rouge_score import rouge_scorer
 from bert_score import score as bert_score_eval
 
-BASE_DIR = os.environ.get("RISKRAG_WORKSPACE", ".")
+BASE_DIR = os.environ.get("RADSENRAG_WORKSPACE", ".")
 INPUT_CSV = os.path.join(BASE_DIR, "release/RISK-RAG/data/evaluation/master_qa_pairs_reported_metrics.csv")
 OUT_DIR = os.path.join(BASE_DIR, "documentation/pull/round28")
 TABLES_DIR = os.path.join(OUT_DIR, "tables")
@@ -91,7 +91,7 @@ def run_paired_bootstrap(vec_a, vec_b, n_resamples=1000, seed=2026):
 def main():
     t_start = time.time()
     print("=" * 100)
-    print("RISK-RAG: Stage 6 Analysis - Section 4 Zeroed NLP Rows & Composites Pipeline")
+    print("RadSEN-RAG: Stage 6 Analysis - Section 4 Zeroed NLP Rows & Composites Pipeline")
     print("=" * 100)
 
     # 1. Load Master Reported Metrics

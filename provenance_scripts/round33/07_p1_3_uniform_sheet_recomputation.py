@@ -17,7 +17,7 @@ import sys
 import numpy as np
 import pandas as pd
 
-BASE_DIR = os.environ.get("RISKRAG_ROOT", os.getcwd())
+BASE_DIR = os.environ.get("RADSENRAG_ROOT", os.getcwd())
 OUT_TABLES_DIR = os.path.join(BASE_DIR, "documentation/pull/round33/tables")
 os.makedirs(OUT_TABLES_DIR, exist_ok=True)
 

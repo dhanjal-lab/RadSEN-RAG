@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-RISK-RAG: Closed-Book Baseline Generation & Repair (Round 6)
+RadSEN-RAG: Closed-Book Baseline Generation & Repair (Round 6)
 ===========================================================
 Author's Executive Decision (1 Nov 2026):
 The baseline condition becomes closed-book: zero retrieval, zero context.
@@ -502,7 +502,7 @@ def run_pre_scoring_check(benchmark_data):
 
 
 def main():
-    parser = argparse.ArgumentParser(description="RISK-RAG Closed-Book Generator Round 6")
+    parser = argparse.ArgumentParser(description="RadSEN-RAG Closed-Book Generator Round 6")
     parser.add_argument("--model", type=str, default="all", help="Model key or 'all', 'c2', 'c3', 'check'")
     args = parser.parse_args()
 

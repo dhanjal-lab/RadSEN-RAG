@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """
 Round 37: Script 01 - Uniform Sheet Recomputations (FP4 vs NF4 Side-by-Side) & Checkpoint Partitioning
-RISK-RAG Project - Part 1 Deliverable
+RadSEN-RAG Project - Part 1 Deliverable
 
 Takes judge_all_6615_fp4_greedy.csv, judge_all_6615_rawtext.csv (Round 33 NF4),
 and nlp_metrics_all_6615_ruleR.csv:

@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-RISK-RAG: Stage 4 Generation - Round 19 Instruction-Preserving Re-Run Harness
+RadSEN-RAG: Stage 4 Generation - Round 19 Instruction-Preserving Re-Run Harness
 =============================================================================
 Re-runs the 10 affected prompt sets per Section 1 of documentation/server_doubts19.md:
 1. Models:
@@ -36,7 +36,7 @@ os.environ["HF_HOME"] = HF_CACHE
 os.environ["HF_HUB_OFFLINE"] = "1"
 os.environ["TRANSFORMERS_OFFLINE"] = "1"
 
-WORKSPACE_DIR = os.environ.get("RISKRAG_ROOT", os.getcwd())   # repository / working-directory root
+WORKSPACE_DIR = os.environ.get("RADSENRAG_ROOT", os.getcwd())   # repository / working-directory root
 CHUNKS_FILE = os.path.join(WORKSPACE_DIR, "analysis/01_data/processed/chunks/all_chunks.parquet")
 OUT_GEN_DIR = os.path.join(WORKSPACE_DIR, "documentation/pull/round19/generation")
 LOG_DIR = os.path.join(WORKSPACE_DIR, "documentation/pull/round19/command_outputs")
@@ -335,14 +335,14 @@ def run_generation_set(model_key, condition, model, tokenizer, chunks_dict, devi
 
 
 def main():
-    parser = argparse.ArgumentParser(description="RISK-RAG Round 19 Instruction-Preserving Generation")
+    parser = argparse.ArgumentParser(description="RadSEN-RAG Round 19 Instruction-Preserving Generation")
     parser.add_argument("--model", type=str, default=None, help="Target model key (default: all 5 models)")
     parser.add_argument("--condition", type=str, default=None, choices=["zero_shot", "few_shot"], help="Target condition")
     parser.add_argument("--device", type=str, default="cuda:0", help="Compute device (cuda:0 or cpu)")
     args = parser.parse_args()
 
     print("=" * 80)
-    print("RISK-RAG ROUND 19: RE-RUN OF TRUNCATED / OVER-LENGTH PROMPT SETS")
+    print("RadSEN-RAG ROUND 19: RE-RUN OF TRUNCATED / OVER-LENGTH PROMPT SETS")
     print(f"Device: {args.device}")
     print("=" * 80)
 

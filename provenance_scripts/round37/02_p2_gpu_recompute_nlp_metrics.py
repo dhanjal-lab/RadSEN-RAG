@@ -57,7 +57,7 @@ def clean_text(text):
 
 def main():
     print("=" * 80)
-    print("RISK-RAG Round 37: Recomputing 4 NLP Metrics on Saved Scored Texts (GPU)")
+    print("RadSEN-RAG Round 37: Recomputing 4 NLP Metrics on Saved Scored Texts (GPU)")
     print("=" * 80)
 
     # 1. Load reported master

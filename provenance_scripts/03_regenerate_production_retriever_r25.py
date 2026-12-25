@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-RISK-RAG: Stage 4 Generation - Round 25 Production-Retrieved Re-Run Harness
+RadSEN-RAG: Stage 4 Generation - Round 25 Production-Retrieved Re-Run Harness
 ===========================================================================
 Re-generates the 10 affected retrieval sets using the production retriever chunks:
 1. Models:
@@ -41,7 +41,7 @@ os.environ["HF_HUB_OFFLINE"] = "1"
 os.environ["TRANSFORMERS_OFFLINE"] = "1"
 os.environ["MKL_SERVICE_FORCE_INTEL"] = "1"
 
-WORKSPACE_DIR = os.environ.get("RISKRAG_ROOT", os.getcwd())   # repository / working-directory root
+WORKSPACE_DIR = os.environ.get("RADSENRAG_ROOT", os.getcwd())   # repository / working-directory root
 CHUNKS_FILE = os.path.join(WORKSPACE_DIR, "analysis/01_data/processed/chunks/all_chunks.parquet")
 RETRIEVED_CIDS_FILE = os.path.join(WORKSPACE_DIR, "documentation/pull/round25/tables/retrieved_chunk_ids_r25.csv")
 OUT_GEN_DIR = os.path.join(WORKSPACE_DIR, "documentation/pull/round25/generation")

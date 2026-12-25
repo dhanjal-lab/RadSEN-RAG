@@ -1,6 +1,6 @@
 cff-version: 1.2.0
 message: "If you use this software or benchmark data in your research, please cite it as below."
-title: "RISK-RAG: An Evidence-Grounded Retrieval-Augmented Framework for Knowledge Synthesis in Radiation-Induced Immunosenescence"
+title: "RadSEN-RAG: An Evidence-Grounded Retrieval-Augmented Framework for Knowledge Synthesis in Radiation-Induced Immunosenescence"
 authors:
   - family-names: "Paul"
     given-names: "Prateek"

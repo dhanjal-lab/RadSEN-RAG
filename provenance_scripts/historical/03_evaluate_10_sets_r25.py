@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-RISK-RAG: Stage 5 Evaluation - Round 25 Evaluation Harness for 10 Regenerated Sets
+RadSEN-RAG: Stage 5 Evaluation - Round 25 Evaluation Harness for 10 Regenerated Sets
 ==================================================================================
 Implements Section 4 of documentation/server_doubts25.md:
 1. Evaluates all 1,470 new answers across the 10 regenerated sets:

@@ -1,4 +1,4 @@
-# RISK-RAG Golden Benchmark Dataset
+# RadSEN-RAG Golden Benchmark Dataset
 
 This directory contains the authoritative 147 scientific Question-Answering pairs evaluating factual grounding and evidence synthesis on the literature of radiation-induced immunosenescence (radiation biology, atomic bomb survivor immunology and immune aging).
 

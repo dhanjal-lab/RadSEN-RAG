@@ -18,7 +18,7 @@ import hashlib
 import pandas as pd
 import numpy as np
 
-BASE_DIR = os.environ.get("RISKRAG_WORKSPACE", ".")
+BASE_DIR = os.environ.get("RADSENRAG_WORKSPACE", ".")
 QA_PATH = os.path.join(BASE_DIR, "release/RISK-RAG/data/benchmark/golden_qa.json")
 PARQUET_500 = os.path.join(BASE_DIR, "documentation/pull/round17/indices/chunks_500char.parquet")
 PARQUET_2000 = os.path.join(BASE_DIR, "analysis/01_data/processed/chunks/all_chunks.parquet")
@@ -29,7 +29,7 @@ def get_md5(text):
 
 def main():
     print("=" * 80)
-    print("RISK-RAG: Section 2 - Gold Chunk ID Mapping & Provenance Audit")
+    print("RadSEN-RAG: Section 2 - Gold Chunk ID Mapping & Provenance Audit")
     print("=" * 80)
 
     # 1. Load golden QA

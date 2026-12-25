@@ -22,7 +22,7 @@ os.environ.setdefault("TRANSFORMERS_OFFLINE", "1")
 os.environ.setdefault("HF_HUB_OFFLINE", "1")
 os.environ.setdefault("MKL_SERVICE_FORCE_INTEL", "1")
 
-BASE_DIR = os.environ.get("RISKRAG_WORKSPACE", os.getcwd())
+BASE_DIR = os.environ.get("RADSENRAG_WORKSPACE", os.getcwd())
 OUT_TABLES_DIR = os.path.join(BASE_DIR, "documentation/pull/round33/tables")
 os.makedirs(OUT_TABLES_DIR, exist_ok=True)
 

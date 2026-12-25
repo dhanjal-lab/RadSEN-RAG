@@ -71,7 +71,7 @@ def parse_score(text):
 
 def main():
     print("=" * 80)
-    print("RISK-RAG Round 37: Part 3 Faithfulness & Relevance Stored Context Re-scoring")
+    print("RadSEN-RAG Round 37: Part 3 Faithfulness & Relevance Stored Context Re-scoring")
     print("=" * 80)
 
     # 1. Load 300 rows specification from Round 33 determinism table

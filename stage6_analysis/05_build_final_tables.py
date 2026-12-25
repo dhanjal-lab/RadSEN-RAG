@@ -19,7 +19,7 @@ import os
 import numpy as np
 import pandas as pd
 
-ROOT = os.environ.get("RISKRAG_ROOT", ".")
+ROOT = os.environ.get("RADSENRAG_ROOT", ".")
 P = lambda *a: os.path.join(ROOT, *a)
 FIN, TAB = P("data/evaluation/final"), P("data/tables_figures")
 JUDGE = ["Correctness", "Completeness", "Alignment", "Hallucination"]

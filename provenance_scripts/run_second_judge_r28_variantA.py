@@ -30,7 +30,7 @@ from concurrent.futures import ThreadPoolExecutor, as_completed
 import numpy as np
 import pandas as pd
 
-BASE_DIR = os.environ.get("RISKRAG_WORKSPACE", ".")
+BASE_DIR = os.environ.get("RADSENRAG_WORKSPACE", ".")
 INPUT_CSV = os.path.join(BASE_DIR, "release/RISK-RAG/data/evaluation/master_qa_pairs_reported_metrics.csv")
 OUT_DIR = os.path.join(BASE_DIR, "documentation/pull/round28")
 TABLES_DIR = os.path.join(OUT_DIR, "tables")
@@ -191,7 +191,7 @@ def paired_bootstrap_diff(a, b, n_resamples=1000, seed=2026):
 def main():
     t_start = time.time()
     print("=" * 100)
-    print("RISK-RAG: Stage 6 Analysis - Section 3 Phi-4 Second Judge Rerun Pipeline")
+    print("RadSEN-RAG: Stage 6 Analysis - Section 3 Phi-4 Second Judge Rerun Pipeline")
     print("=" * 100)
 
     # 1. Load Master QA pairs

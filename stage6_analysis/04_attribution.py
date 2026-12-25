@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""RISK-RAG stage 6 / step 04: citation rate and citation validity (the analysis reported in the paper).
+"""RadSEN-RAG stage 6 / step 04: citation rate and citation validity (the analysis reported in the paper).
 
 Usage:
     python3 stage6_analysis/04_attribution.py \

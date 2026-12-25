@@ -29,7 +29,7 @@ def search_pubmed(query: str, retmax: int = 10000, email: str = "researcher@exam
         "term": query,
         "retmax": retmax,
         "retmode": "xml",
-        "tool": "risk_rag_pipeline",
+        "tool": "radsen_rag_pipeline",
         "email": email
     }
     print(f"Executing PubMed search: '{query}' (retmax={retmax})...")

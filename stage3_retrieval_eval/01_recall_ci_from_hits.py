@@ -29,7 +29,7 @@ import os
 import numpy as np
 import pandas as pd
 
-ROOT = os.environ.get("RISKRAG_ROOT", ".")
+ROOT = os.environ.get("RADSENRAG_ROOT", ".")
 HITS = os.path.join(ROOT, "data/retrieval/measured_hits")
 OUT = os.path.join(ROOT, "data/tables_figures")
 KS = [1, 5, 10, 20, 50, 100]

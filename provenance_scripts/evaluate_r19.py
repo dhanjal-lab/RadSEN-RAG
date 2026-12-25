@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-RISK-RAG: Stage 5 Evaluation - Round 19 Master Evaluation & Sheet Rebuild
+RadSEN-RAG: Stage 5 Evaluation - Round 19 Master Evaluation & Sheet Rebuild
 ========================================================================
 Implements Section 1.3 of documentation/server_doubts19.md:
 1. Evaluates all newly generated answers across all 7 reported metrics:
@@ -36,7 +36,7 @@ from bert_score import score as bert_score_eval
 from transformers import AutoTokenizer, AutoModelForCausalLM, BitsAndBytesConfig
 from tqdm import tqdm
 
-WORKSPACE_DIR = os.environ.get("RISKRAG_ROOT", os.getcwd())   # repository / working-directory root
+WORKSPACE_DIR = os.environ.get("RADSENRAG_ROOT", os.getcwd())   # repository / working-directory root
 sys.path.insert(0, os.path.join(WORKSPACE_DIR, "analysis/07_scripts/05_evaluate"))
 import run_evaluation_closedbook_v2 as orig_eval
 
@@ -125,7 +125,7 @@ def compute_judge_metrics(df_set, model, tokenizer):
 
 def main():
     print("=" * 80)
-    print("RISK-RAG ROUND 19: EVALUATION & MASTER SHEET REBUILD")
+    print("RadSEN-RAG ROUND 19: EVALUATION & MASTER SHEET REBUILD")
     print("=" * 80)
 
     # 1. Load newly generated answers for all 10 sets

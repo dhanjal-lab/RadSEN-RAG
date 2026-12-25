@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-RISK-RAG: Closed-Book Baseline Generation Round 7 (v2)
+RadSEN-RAG: Closed-Book Baseline Generation Round 7 (v2)
 =====================================================
 Ensures closed-book baselines differ from RAG *only* in the removal of context.
 

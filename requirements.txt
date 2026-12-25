@@ -1,4 +1,4 @@
-# RISK-RAG Core Dependencies
+# RadSEN-RAG Core Dependencies
 # Python 3.9 to 3.10 (tested: 3.9.21)
 
 # Deep Learning & Transformers

@@ -1,4 +1,4 @@
-# Data Licensing Terms (RISK-RAG)
+# Data Licensing Terms (RadSEN-RAG)
 
 ## 1. Derived Datasets & Annotations (CC BY 4.0)
 

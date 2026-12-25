@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """
 P2.5: Portal Backend Smoke Test & Service Configuration Audit
-Round 33 Deliverable for RISK-RAG
+Round 33 Deliverable for RadSEN-RAG
 """
 
 import os

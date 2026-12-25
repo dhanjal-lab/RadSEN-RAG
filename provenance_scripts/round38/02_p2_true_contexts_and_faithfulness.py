@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-RISK-RAG Round 38 - Part 2: True Contexts of 20 Original Sets and Faithfulness/Relevance
+RadSEN-RAG Round 38 - Part 2: True Contexts of 20 Original Sets and Faithfulness/Relevance
 ========================================================================================
 Addresses Section 2 of server_doubts38.md:
 1. Export stored Retrieved_Chunk_IDs and Retrieved_PMIDs for the 20 original sets to
@@ -125,7 +125,7 @@ def parse_score(text):
 
 def main():
     print("=" * 80)
-    print("RISK-RAG Round 38: Part 2 True Contexts & Faithfulness/Relevance Recovery")
+    print("RadSEN-RAG Round 38: Part 2 True Contexts & Faithfulness/Relevance Recovery")
     print("=" * 80)
 
     # 1. Load Chunks

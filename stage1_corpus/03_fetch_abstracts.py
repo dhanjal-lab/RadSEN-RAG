@@ -27,7 +27,7 @@ def fetch_abstract_batch(pmids, output_dir, email="researcher@example.org"):
         "db": "pubmed",
         "id": ",".join(pmids),
         "retmode": "xml",
-        "tool": "risk_rag_pipeline",
+        "tool": "radsen_rag_pipeline",
         "email": email
     }
     resp = requests.get(base_url, params=params, timeout=60)

@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-RISK-RAG Round 38 - Part 1: Uniform Historical-Normalisation NLP Sheet ("Rule H")
+RadSEN-RAG Round 38 - Part 1: Uniform Historical-Normalisation NLP Sheet ("Rule H")
 =================================================================================
 Rule H Definition:
 - Text normalisation: clean_text(ascii_fold(text)) applied to both Generated_Answer and Golden_Answer.
@@ -116,7 +116,7 @@ def compute_trad_worker(args):
 
 def main():
     print("=" * 80)
-    print("RISK-RAG Round 38: Part 1 Rule H Evaluation Across All 6,615 Answers")
+    print("RadSEN-RAG Round 38: Part 1 Rule H Evaluation Across All 6,615 Answers")
     print("=" * 80)
 
     # Ensure NLTK data

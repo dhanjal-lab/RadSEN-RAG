@@ -27,7 +27,7 @@ os.environ["HF_HUB_OFFLINE"] = "1"
 os.environ["TRANSFORMERS_OFFLINE"] = "1"
 os.environ["MKL_SERVICE_FORCE_INTEL"] = "1"
 
-BASE_DIR = os.environ.get("RISKRAG_ROOT", os.getcwd())   # repository / working-directory root
+BASE_DIR = os.environ.get("RADSENRAG_ROOT", os.getcwd())   # repository / working-directory root
 os.makedirs(os.path.join(BASE_DIR, "out_context_metrics"), exist_ok=True)
 JUDGE_MODEL = "Qwen/Qwen2.5-7B-Instruct"
 

@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """
 Verification Script: MD5 Checksums & Secrets Audit
-Round 33 Deliverable for RISK-RAG
+Round 33 Deliverable for RadSEN-RAG
 """
 
 import os

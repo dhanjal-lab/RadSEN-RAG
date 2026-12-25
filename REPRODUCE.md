@@ -1,10 +1,10 @@
-# Reproducing RISK-RAG
+# Reproducing RadSEN-RAG
 
 Three levels, from cheapest to full. Level 1 needs only Python and the files in this repository.
 
 ## Environment
 ```bash
-conda env create -f environment.yml && conda activate risk-rag     # or: pip install -r requirements.txt
+conda env create -f environment.yml && conda activate radsen-rag     # or: pip install -r requirements.txt
 ```
 Python 3.9 to 3.10 (the Level-1 and Level-2 runs on the authors' server used Python 3.9.21, PyTorch 2.5.1, transformers 4.46.1, bitsandbytes 0.48.2, accelerate 1.2.1, one NVIDIA L40S). Level 1 uses `pandas`, `numpy`, `pyyaml`, `scipy`, `matplotlib`, `tabulate`. Level 2 also needs `nltk` data (`wordnet`, `punkt`), downloaded at first use.
 
@@ -38,7 +38,7 @@ The judge uses Qwen2.5-7B-Instruct (4-bit NF4); the prompts are in `prompts/`. T
 ## Level 3: rebuild the corpus, indices and answers (GPU, downloads, days)
 1. **Corpus** (`stage1_corpus/`): downloads the records through NCBI E-utilities. The 5,432 indexed documents (`data/corpus/indexed_documents_5432.csv`) are not a subset of the 7,301 search records (`records_7301.csv`); about 28% of the indexed PMC articles are not in the open-access subset. The corpus text is not redistributed. The chunk IDs in the shipped data (`PMC..._0002`) come from the authors' chunker, not from `stage1_corpus/06_chunk_text.py`, so a rebuilt corpus will not carry the same IDs. Records may have changed or been withdrawn since 2025.
 2. **Indices** (`stage2_indexing/`): BM25 (`k1 = 1.5`, `b = 0.75`) and a BGE-base FAISS `IndexFlatIP`. The indices are rebuilt, not shipped.
-3. **Retrieval evaluation** (`stage3_retrieval_eval/10_run_retrieval_all_configs_LEVEL3.py`): Recall@k, the α grid and the chunk-size comparison, with the indices under `RISKRAG_WORKSPACE`. Multi-query and cross-encoder: `provenance_scripts/run_multiquery_and_crossencoder_r29.py` (needs an Ollama server for the rewrites).
+3. **Retrieval evaluation** (`stage3_retrieval_eval/10_run_retrieval_all_configs_LEVEL3.py`): Recall@k, the α grid and the chunk-size comparison, with the indices under `RADSENRAG_WORKSPACE`. Multi-query and cross-encoder: `provenance_scripts/run_multiquery_and_crossencoder_r29.py` (needs an Ollama server for the rewrites).
 4. **Generation** (`stage4_generation/`): closed-book, zero-shot and few-shot answers. Models are listed in `configs/models.yaml` (Ollama for Gemma3-27B, GPT-OSS-120B, Llama4 and Llama-3.1-8B; Hugging Face for the others). The RAG scripts need `--context_file`; they do not retrieve. Sampling uses temperature 0.1–0.2, so regenerated answers will differ from the shipped ones; the shipped answers are the ones all results are based on. The settings of each answer set are in `data/tables_figures/table_s2_settings_per_set.csv` and `data/generation/settings_audit_45_answer_files.csv` (the `settings` text inside the answer CSVs is unreliable); `PROVENANCE.md` states which scripts and rounds produced which sets.
 
 ## What is not in this repository

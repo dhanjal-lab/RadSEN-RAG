@@ -1,11 +1,11 @@
-# RISK-RAG: An Evidence-Grounded Retrieval-Augmented Framework for Knowledge Synthesis in Radiation-Induced Immunosenescence
+# RadSEN-RAG: An Evidence-Grounded Retrieval-Augmented Framework for Knowledge Synthesis in Radiation-Induced Immunosenescence
 
 [![License: MIT](https://img.shields.io/badge/Code_License-MIT-blue.svg)](LICENSE)
 [![Data License: CC BY 4.0](https://img.shields.io/badge/Data_License-CC_BY_4.0-lightgrey.svg)](DATA_LICENSE.md)
 [![Python: 3.10](https://img.shields.io/badge/Python-3.10-green.svg)](requirements.txt)
 [![Web Portal: Live](https://img.shields.io/badge/Web_Portal-Live-brightgreen.svg)](https://riskrag.dhanjal-lab.iiitd.edu.in/)
 
-Official public code and data repository for **RISK-RAG**, a retrieval-augmented generation (RAG) framework and a 147-question benchmark for the literature on radiation-induced immunosenescence (radiation biology, atomic bomb survivor immunology and immune aging).
+Official public code and data repository for **RadSEN-RAG**, a retrieval-augmented generation (RAG) framework and a 147-question benchmark for the literature on radiation-induced immunosenescence (radiation biology, atomic bomb survivor immunology and immune aging).
 
 **Interactive Chatbot & Benchmark Portal:** [https://riskrag.dhanjal-lab.iiitd.edu.in/](https://riskrag.dhanjal-lab.iiitd.edu.in/)
 
@@ -13,7 +13,7 @@ Official public code and data repository for **RISK-RAG**, a retrieval-augmented
 
 ## What this repository contains
 
-RISK-RAG is a retrieval-augmented generation (RAG) framework for the literature on radiation-induced immunosenescence, with a 147-question benchmark and a comparison of 15 open-weight language models under three conditions (closed-book, zero-shot RAG and few-shot RAG; 6,615 answers). The repository holds the code for every stage (corpus processing, indexing, retrieval evaluation, generation, evaluation, analysis, web portal), the benchmark, all generated answers with their scores, the prompts, and the scripts that recompute every number, table and figure of the paper from these files.
+RadSEN-RAG is a retrieval-augmented generation (RAG) framework for the literature on radiation-induced immunosenescence, with a 147-question benchmark and a comparison of 15 open-weight language models under three conditions (closed-book, zero-shot RAG and few-shot RAG; 6,615 answers). The repository holds the code for every stage (corpus processing, indexing, retrieval evaluation, generation, evaluation, analysis, web portal), the benchmark, all generated answers with their scores, the prompts, and the scripts that recompute every number, table and figure of the paper from these files.
 
 All results are computed by the scripts, not stored in this README: run `stage6_analysis/check_manuscript_numbers.py` (see `REPRODUCE.md`). **Scoring basis of the final manuscript (v19):** all 6,615 answers were re-scored under one rule (NF4 judge, one NLP text rule, Faithfulness/Relevance on the stored contexts); the final sheet is `data/evaluation/final/master_qa_pairs_final_6615.csv`, built by `stage6_analysis/05_build_final_tables.py`, and the manuscript v18 sheet is kept as `data/evaluation/master_qa_pairs_reported_metrics.csv`. `PROVENANCE.md` traces every v18 number and explains why it changed. **Earlier status note:** manuscript v18's Table 3 could not be reproduced and has been replaced by a measured table (`data/tables_figures/table_3_measured.csv`, Figure 3 regenerated from it); `PROVENANCE.md` explains where the v18 values came from. The reported NLP metrics of the original answer sets also cannot be reproduced exactly from the shipped answer text (see `PROVENANCE.md`); `--nlp_variant recomputed_all` gives the one-rule alternative. A fully uniform re-scoring of all 6,615 answers (judge re-run and raw-text NLP metrics) is in `data/evaluation/uniform/`: the reported judge scores of 20 of the 30 retrieval-augmented sets could not be reproduced from the shipped answers (`PROVENANCE.md`).
 
@@ -22,7 +22,7 @@ All results are computed by the scripts, not stored in this README: run `stage6_
 ## 📁 Repository Structure
 
 ```
-RISK-RAG/
+RadSEN-RAG/
 ├── README.md                           # Main repository documentation
 ├── LICENSE                             # MIT Code License
 ├── DATA_LICENSE.md                     # CC BY 4.0 Data License
@@ -63,12 +63,12 @@ RISK-RAG/
 ### 1. Environment Setup
 ```bash
 # Clone the repository
-git clone https://github.com/<ORG>/RISK-RAG.git RISK-RAG   # URL to be filled in at release
-cd RISK-RAG
+git clone https://github.com/<ORG>/RadSEN-RAG.git RadSEN-RAG   # URL to be filled in at release
+cd RadSEN-RAG
 
 # Create conda environment
 conda env create -f environment.yml
-conda activate risk-rag
+conda activate radsen-rag
 
 # Or install via pip
 pip install -r requirements.txt
@@ -152,7 +152,7 @@ python stage3_retrieval_eval/01_recall_ci_from_hits.py      # Table 3, S4, S5 (r
 - Launches the interactive literature discovery portal:
   ```bash
   cd stage7_portal/backend/api
-  export RISKRAG_API_TOKEN=test-token     # required (the shipped frontend sends this token); see stage7_portal/README.md
+  export RADSENRAG_API_TOKEN=test-token     # required (the shipped frontend sends this token); see stage7_portal/README.md
   uvicorn main:app --host 0.0.0.0 --port 8000
   ```
 

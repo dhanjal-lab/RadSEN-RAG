@@ -80,7 +80,7 @@ def run_bootstrap_ci(df_condition, model_a="Qwen_Qwen2.5-7B-Instruct", model_b="
 def main():
     args = parse_args()
     print("=" * 80)
-    print("RISK-RAG: Stage 6 Analysis - Overall Composite Score & Bootstrap CI")
+    print("RadSEN-RAG: Stage 6 Analysis - Overall Composite Score & Bootstrap CI")
     print("=" * 80)
     
     if args.nlp_variant == "as_scored":

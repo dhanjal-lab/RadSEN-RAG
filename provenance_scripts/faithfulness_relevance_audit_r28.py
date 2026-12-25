@@ -26,7 +26,7 @@ import urllib.request
 import numpy as np
 import pandas as pd
 
-BASE_DIR = os.environ.get("RISKRAG_WORKSPACE", ".")
+BASE_DIR = os.environ.get("RADSENRAG_WORKSPACE", ".")
 OUT_DIR = os.path.join(BASE_DIR, "documentation/pull/round28")
 TABLES_DIR = os.path.join(OUT_DIR, "tables")
 CMD_OUT_DIR = os.path.join(OUT_DIR, "command_outputs")
@@ -123,7 +123,7 @@ def query_qwen_judge(prompt_text, retries=3, timeout=30):
 def main():
     t_start = time.time()
     print("=" * 100)
-    print("RISK-RAG: Stage 5 Evaluation - Section 5 Faithfulness & Relevance Lineage Audit")
+    print("RadSEN-RAG: Stage 5 Evaluation - Section 5 Faithfulness & Relevance Lineage Audit")
     print("=" * 100)
 
     # 1. Section 5.1 & 5.2: Build contexts_used_final.csv

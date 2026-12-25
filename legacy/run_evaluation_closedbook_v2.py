@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-RISK-RAG: Closed-Book Reference-Based Evaluation & Scoring (Round 7 - v2)
+RadSEN-RAG: Closed-Book Reference-Based Evaluation & Scoring (Round 7 - v2)
 ========================================================================
 Specifications:
 1. Target Directory: analysis/08_results_reference_based_closedbook_v2/

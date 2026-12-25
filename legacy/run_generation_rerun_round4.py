@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-RISK-RAG: Generation Rerun Round 4
+RadSEN-RAG: Generation Rerun Round 4
 Executes the 10 retrieval-based answer sets mandated by server_doubts4.md Section 1.3:
 Ground Rules:
 1. Don't overwrite anything in analysis/08_results_reference_based/.
@@ -582,7 +582,7 @@ def run_biogpt_model(retriever, model_id, shot_type, out_subfolder, out_filename
 # =========================================================================
 
 def main():
-    parser = argparse.ArgumentParser(description="RISK-RAG Generation Rerun Round 4")
+    parser = argparse.ArgumentParser(description="RadSEN-RAG Generation Rerun Round 4")
     parser.add_argument("--task", type=str, default="all",
                         choices=["all", "ollama", "hf", "llama3.1_zeroshot", "gemma3_baseline", "llama4_baseline",
                                  "mistral_baseline", "openbuddy_baseline", "deepseek_baseline",
@@ -590,7 +590,7 @@ def main():
                                  "biogpt_pubmedqa_fewshot", "biogpt_pubmedqa_zeroshot"])
     args = parser.parse_args()
 
-    print(f"=== RISK-RAG Generation Rerun Launcher (Task: {args.task}) ===")
+    print(f"=== RadSEN-RAG Generation Rerun Launcher (Task: {args.task}) ===")
     retriever = ProductionEnsembleRetriever(device="cuda")
 
     # 1. Ollama: Llama-3.1-8B Zero-shot (Cluster endpoint)

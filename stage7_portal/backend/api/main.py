@@ -32,7 +32,7 @@ PLOTS_DIR = os.path.join(ASSETS_DIR, "plots")
 SHEETS_DIR = os.path.join(ASSETS_DIR, "sheets")
 GOLDEN_DIR = os.path.join(ASSETS_DIR, "goldens")
 
-app = FastAPI(title="RISK-RAG Production Portal API", docs_url=None, redoc_url=None, openapi_url=None)
+app = FastAPI(title="RadSEN-RAG Production Portal API", docs_url=None, redoc_url=None, openapi_url=None)
 app.add_middleware(TrustedHostMiddleware, allowed_hosts=["localhost", "127.0.0.1", "0.0.0.0"])
 app.add_middleware(
     CORSMiddleware,
@@ -59,11 +59,11 @@ async def security_headers_middleware(request: Request, call_next):
 
 auth_token_header = APIKeyHeader(name="Authorization", auto_error=False)
 def verify_auth(request: Request, auth_token: str = Depends(auth_token_header)):
-    expected_token = os.getenv("RISKRAG_API_TOKEN")
+    expected_token = os.getenv("RADSENRAG_API_TOKEN")
     if not expected_token:
         raise HTTPException(
             status_code=500,
-            detail="Server configuration error: RISKRAG_API_TOKEN environment variable is not configured."
+            detail="Server configuration error: RADSENRAG_API_TOKEN environment variable is not configured."
         )
     token = auth_token.replace("Bearer ", "") if auth_token else request.query_params.get("token")
     if not token or token != expected_token:

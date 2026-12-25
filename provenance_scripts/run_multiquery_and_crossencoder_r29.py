@@ -41,7 +41,7 @@ from transformers import AutoTokenizer, AutoModel, AutoModelForSequenceClassific
 os.environ["HF_HUB_OFFLINE"] = "1"
 os.environ["TOKENIZERS_PARALLELISM"] = "false"
 
-BASE_DIR = os.environ.get("RISKRAG_WORKSPACE", ".")
+BASE_DIR = os.environ.get("RADSENRAG_WORKSPACE", ".")
 OUT_DIR = os.path.join(BASE_DIR, "documentation/pull/round29")
 TABLES_DIR = os.path.join(OUT_DIR, "tables")
 CMD_OUT_DIR = os.path.join(OUT_DIR, "command_outputs")

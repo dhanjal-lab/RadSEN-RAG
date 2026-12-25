@@ -1,4 +1,4 @@
-// RISK-RAG Portal Master Logic v9.1 - Final Dataset & Button UI
+// RadSEN-RAG Portal Master Logic v9.1 - Final Dataset & Button UI
 const API_BASE = `http://${window.location.hostname || 'localhost'}:8000`;
 const AUTH_HEADERS = { 'Authorization': 'Bearer test-token', 'Content-Type': 'application/json' };
 const AUTH_HEADERS_GET = { 'Authorization': 'Bearer test-token' };
@@ -39,7 +39,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const historyList = document.getElementById('history-list');
     const refreshHistory = () => {
         if (!historyList) return;
-        let history = JSON.parse(localStorage.getItem('risk_rag_chat_history') || '[]');
+        let history = JSON.parse(localStorage.getItem('radsen_rag_chat_history') || '[]');
         historyList.innerHTML = '';
         history.forEach(q => {
             const a = document.createElement('a');
@@ -52,10 +52,10 @@ document.addEventListener('DOMContentLoaded', () => {
     };
 
     const saveToHistory = (query) => {
-        let history = JSON.parse(localStorage.getItem('risk_rag_chat_history') || '[]');
+        let history = JSON.parse(localStorage.getItem('radsen_rag_chat_history') || '[]');
         if (!history.includes(query)) {
             history.unshift(query);
-            localStorage.setItem('risk_rag_chat_history', JSON.stringify(history.slice(0, 15)));
+            localStorage.setItem('radsen_rag_chat_history', JSON.stringify(history.slice(0, 15)));
             refreshHistory();
         }
     };

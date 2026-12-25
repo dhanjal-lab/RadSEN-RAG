@@ -1,4 +1,4 @@
-# RISK-RAG Production Retrieval Configuration
+# RadSEN-RAG Production Retrieval Configuration
 
 chunking:
   chunk_size_chars: 2000
