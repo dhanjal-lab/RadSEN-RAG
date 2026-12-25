@@ -1,0 +1,25 @@
+cff-version: 1.2.0
+message: "If you use this software or benchmark data in your research, please cite it as below."
+title: "RISK-RAG: An Evidence-Grounded Retrieval-Augmented Framework for Knowledge Synthesis in Radiation-Induced Immunosenescence"
+authors:
+  - family-names: "Paul"
+    given-names: "Prateek"
+    affiliation: "Indraprastha Institute of Information Technology Delhi (IIIT-Delhi)"
+  - family-names: "Kalra"
+    given-names: "Rajkumar Singh"
+    affiliation: "Radiation Effects Research Foundation (RERF)"
+  - family-names: "Dhanjal"
+    given-names: "Jaspreet Kaur"
+    affiliation: "Indraprastha Institute of Information Technology Delhi (IIIT-Delhi)"
+date-released: 2026-11-15  # update at release
+# repository-code: to be added when the repository is public
+version: "1.0.0"
+url: "https://riskrag.dhanjal-lab.iiitd.edu.in/"
+keywords:
+  - "retrieval-augmented generation"
+  - "radiation biology"
+  - "atomic bomb survivors"
+  - "benchmarking"
+  - "hybrid retrieval"
+  - "hallucination mitigation"
+license: "MIT"
