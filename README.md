@@ -3,11 +3,11 @@
 [![License: MIT](https://img.shields.io/badge/Code_License-MIT-blue.svg)](LICENSE)
 [![Data License: CC BY 4.0](https://img.shields.io/badge/Data_License-CC_BY_4.0-lightgrey.svg)](DATA_LICENSE.md)
 [![Python: 3.10](https://img.shields.io/badge/Python-3.10-green.svg)](requirements.txt)
-[![Web Portal: Live](https://img.shields.io/badge/Web_Portal-Live-brightgreen.svg)](https://riskrag.dhanjal-lab.iiitd.edu.in/)
+[![Web Portal: Live](https://img.shields.io/badge/Web_Portal-Live-brightgreen.svg)](https://radsen-rag.dhanjal-lab.iiitd.edu.in/)
 
 Official public code and data repository for **RadSEN-RAG**, a retrieval-augmented generation (RAG) framework and a 147-question benchmark for the literature on radiation-induced immunosenescence (radiation biology, atomic bomb survivor immunology and immune aging).
 
-**Interactive Chatbot & Benchmark Portal:** [https://riskrag.dhanjal-lab.iiitd.edu.in/](https://riskrag.dhanjal-lab.iiitd.edu.in/)
+**Interactive Chatbot & Benchmark Portal:** [https://radsen-rag.dhanjal-lab.iiitd.edu.in/](https://radsen-rag.dhanjal-lab.iiitd.edu.in/)
 
 ---
 
@@ -41,7 +41,7 @@ RadSEN-RAG/
 ├── stage4_generation/                  # Parametric closed-book and RAG answer generation
 ├── stage5_evaluation/                  # Classical NLP metrics and LLM judge scoring
 ├── stage6_analysis/                    # Tables, publication figures, bootstrap CI, attribution
-├── stage7_portal/                      # Interactive FastAPI backend and search interface (Live: https://riskrag.dhanjal-lab.iiitd.edu.in/)
+├── stage7_portal/                      # Interactive FastAPI backend and search interface (Live: https://radsen-rag.dhanjal-lab.iiitd.edu.in/)
 ├── prompts/                            # Verbatim runtime prompt templates
 ├── figures/                            # PNG (300 DPI; Figure 5 at 250 DPI) and vector SVG figures
 ├── data/                               # Shipped benchmark, corpus metadata, answers, and scores

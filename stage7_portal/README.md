@@ -2,7 +2,7 @@
 
 This stage contains the interactive chatbot and benchmark exploration web portal for **RadSEN-RAG**.
 
-- **Official Live Web Portal:** [https://riskrag.dhanjal-lab.iiitd.edu.in/](https://riskrag.dhanjal-lab.iiitd.edu.in/)
+- **Official Live Web Portal:** [https://radsen-rag.dhanjal-lab.iiitd.edu.in/](https://radsen-rag.dhanjal-lab.iiitd.edu.in/)
 - **Repository Path:** `stage7_portal/`
 
 ---
@@ -53,13 +53,13 @@ The API serves at `http://127.0.0.1:8000`. Authenticated requests must pass the 
 cd stage7_portal/frontend
 python3 serve_frontend.py --port 8080
 ```
-Open `http://localhost:8080` or visit the production portal at [https://riskrag.dhanjal-lab.iiitd.edu.in/](https://riskrag.dhanjal-lab.iiitd.edu.in/).
+Open `http://localhost:8080` or visit the production portal at [https://radsen-rag.dhanjal-lab.iiitd.edu.in/](https://radsen-rag.dhanjal-lab.iiitd.edu.in/).
 
 
 ## Status and known limitations (read before deploying)
 
 - **This is a research prototype, not a hardened service.** The shipped frontend files send the fixed header `Authorization: Bearer test-token`, so a backend started with any other `RADSENRAG_API_TOKEN` answers 401 to every call, and one started with `test-token` is effectively unauthenticated. Replace the token handling before exposing it.
-- **Hosts and CORS** in `main.py` allow only localhost; the frontend's `API_BASE` is `http://<hostname>:8000`. The live deployment at https://riskrag.dhanjal-lab.iiitd.edu.in/ uses its own configuration that is not part of this repository.
+- **Hosts and CORS** in `main.py` allow only localhost; the frontend's `API_BASE` is `http://<hostname>:8000`. The live deployment at https://radsen-rag.dhanjal-lab.iiitd.edu.in/ uses its own configuration that is not part of this repository.
 - **Files not shipped (the backend will not start without them):** the chunk table `all_chunks.parquet` (`CHUNKS_FILE`), the BM25 pickle (`BM25_INDEX`), the FAISS index (`FAISS_INDEX`) and the model checkpoint (`CHECKPOINT_DIR`, `GENERATION_MODEL`). Build the first three with Stages 1-2. `assets/sheets/` must also contain `master_qa_pairs_reported_metrics.csv`, `master_scores_summary.csv`, `updated_paper_list_with_pmids.csv` and `final_combined_strategy.csv`; `assets/plots/` holds the figures served to the benchmark page. Of these, only the five benchmark plots are in this repository (`stage6_analysis/06_portal_plots.py`); the others are not. The pages call the backend on port 8000 of the host that serves them, with the placeholder token `test-token`; change both for a deployment, and do not rely on a token written in page code to protect data.
 - **The portal is not the evaluated pipeline.** It hard-codes α = 0.2 and `max_new_tokens = 1000`, uses a long structured system prompt ("Executive Summary / Detailed Analysis / Conclusion") that is not one of the evaluated prompts in `prompts/` (the evaluated runs used up to 512 new tokens), and serves Qwen2.5-7B-Instruct.
 - `serve_frontend.py` ignores `--port` and binds 8080; the backend binds 0.0.0.0 and accepts `?token=` in the query string (it ends up in logs).

@@ -14,7 +14,7 @@ authors:
 date-released: 2026-11-15  # update at release
 # repository-code: to be added when the repository is public
 version: "1.0.0"
-url: "https://riskrag.dhanjal-lab.iiitd.edu.in/"
+url: "https://radsen-rag.dhanjal-lab.iiitd.edu.in/"
 keywords:
   - "retrieval-augmented generation"
   - "radiation biology"
