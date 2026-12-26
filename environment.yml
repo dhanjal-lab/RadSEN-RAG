@@ -30,6 +30,3 @@ dependencies:
       - nltk>=3.8.0
       - rouge-score>=0.1.2
       - bert-score>=0.3.13
-      - fastapi>=0.100.0
-      - uvicorn>=0.23.0
-      - pydantic>=2.0.0

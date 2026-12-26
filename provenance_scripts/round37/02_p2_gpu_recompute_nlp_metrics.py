@@ -2,7 +2,7 @@
 """
 Round 37 - Part 2 GPU: Recompute 4 NLP Metrics with Original Functions on Saved Texts
 ====================================================================================
-Runs on remote GPU (prateek@192.168.23.45:GPU 0):
+Runs on a remote GPU server (GPU 0):
 - Recomputes ROUGE-L, BLEU, METEOR, and BERTScore on the saved clean texts
   across all 20 original RAG sets (2,940 answers).
 - Compares each recomputed metric against the reported values in master_qa_pairs_all_10_metrics.csv.
